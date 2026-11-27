@@ -1880,6 +1880,31 @@ window.LA_NOTES = {
         { tip: "在本页试一下：把 AᵀA = [[1,1],[1,1]] 填进计算器算「特征值」，得到 2 和 0，开根就是奇异值 √2 与 0。想看更稳的分解路径，先读<a href='#qr-decomposition'>《QR 分解》</a>。" },
       ],
     },
+    {
+      id: "final-review",
+      title: "期末复习自查：37 篇讲义速查",
+      tag: "复习",
+      cat: "review",
+      lead: "把整门课的知识压缩成一张可搜索、可折叠的速查表：每篇一句话核心 + 关键公式 + 要点，考前自己过一遍，哪里卡就回来看对应讲义。",
+      blocks: [
+        { h: "怎么用" },
+        { ul: [
+          "打开<a href='study-guide.html' target='_blank' rel='noopener noreferrer'>《期末复习自查表》</a>：37 篇讲义按 11 个主题分组，点标题展开卡片。",
+          "顶部搜索框支持关键词和公式：输入「特征值」「QR」「det」即时筛选，命中的卡片自动展开。",
+          "每张卡片只留最核心的：一句话直觉、关键公式、要点清单 —— 想深入就按卡片里的链接回到对应讲义。",
+          "单文件、零网络请求，<b>断网也能看</b>；右上角可切浅色/深色主题。",
+        ] },
+        { h: "自查清单" },
+        { ul: [
+          "能不能不看公式说出 det、秩、可逆、线性无关之间怎么互相推出？",
+          "特征值、特征多项式、代数/几何重数、对角化条件能否连成一条线？",
+          "投影、Gram-Schmidt、QR、最小二乘四种做法分别在解决什么问题？",
+          "看到一道题，能不能先判断它该用哪一类工具，再动手算？",
+        ] },
+        "<a href='study-guide.html' target='_blank' rel='noopener noreferrer'>打开《期末复习自查表》 →</a>",
+        { tip: "建议：先自己口述每篇的 lead，再展开核对；说不出来的才点开细看。配合计算器按步功能，把「会背」变成「会用」。" },
+      ],
+    },
   ],
 
   en: [
@@ -3411,6 +3436,31 @@ window.LA_NOTES = {
         { tip: "Try it here: run \"Eigenvalues\" on AᵀA = [[1,1],[1,1]] to get 2 and 0; their square roots are the singular values √2 and 0. For the more stable decomposition route, read <a href='#qr-decomposition'>\"QR decomposition\"</a> first." },
       ],
     },
+    {
+      id: "final-review",
+      title: "Final exam self-check: 37 notes at a glance",
+      tag: "Review",
+      cat: "review",
+      lead: "The whole course compressed into one searchable, collapsible sheet: a one-line idea, key formulas and bullet points per note. Use it to test yourself before the exam, then jump back to any note where you stall.",
+      blocks: [
+        { h: "How to use it" },
+        { ul: [
+          "Open the <a href='study-guide.html' target='_blank' rel='noopener noreferrer'>Final exam self-check sheet</a>: all 37 notes in 11 topic groups; click a title to expand its card.",
+          "The search box matches keywords and formulas: type 'eigenvalue', 'QR' or 'det' to filter live; matching cards expand automatically.",
+          "Each card keeps only the essentials — one-line intuition, key formulas, bullet points. Follow the links inside to return to the full note.",
+          "Single file, zero network requests — <b>works offline</b>; toggle light/dark theme at the top right.",
+        ] },
+        { h: "Self-check list" },
+        { ul: [
+          "Can you explain how det, rank, invertibility and independence imply each other, without looking?",
+          "Can you connect eigenvalues, the characteristic polynomial, algebraic/geometric multiplicity and diagonalisation in one line?",
+          "Do you know which problem each of projection, Gram-Schmidt, QR and least squares actually solves?",
+          "Given a problem, can you pick the right family of tools before doing any arithmetic?",
+        ] },
+        "<a href='study-guide.html' target='_blank' rel='noopener noreferrer'>Open the self-check sheet →</a>",
+        { tip: "Try this: say each note's lead out loud before expanding it; only open the ones you cannot recall. Use the calculator's step-by-step mode to turn memorised facts into usable skills." },
+      ],
+    },
   ],
 };
 
@@ -4210,6 +4260,7 @@ window.LA_NOTES.TOPICS = {
     { g: "速查与练习", items: [
       { t: "术语速查", id: "glossary" },
       { t: "更多练习题", id: "practice" },
+      { t: "期末复习自查", id: "final-review" },
     ] },
   ],
   en: [
@@ -4272,6 +4323,7 @@ window.LA_NOTES.TOPICS = {
     { g: "Reference & practice", items: [
       { t: "Glossary of terms", id: "glossary" },
       { t: "More practice sets", id: "practice" },
+      { t: "Final exam self-check", id: "final-review" },
     ] },
   ],
 };

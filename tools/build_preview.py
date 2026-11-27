@@ -465,7 +465,11 @@ def main():
     progress_js = _read("progress.js")
     desmos_js = _read("desmos.js") + _read("desmos-config.js")
     # 三个页面的内联样式也算进版本号：只改 CSS 时也要换 ?v，否则缓存会挡住更新
-    pages_html = "".join(_read(n) for n in ("index.html", "notes.html", "ai-help.html"))
+    # study-guide.html 是讲义末篇「期末复习自查」的入口页（2MB 单文件、内联
+    # MathJax）。它自己没有脚本引用要靠 ?v bust，但入口链接写在 notes.js 里、
+    # 页面内容也会更新，所以计入源码哈希，改它时整站版本戳一起变。
+    pages_html = "".join(_read(n) for n in (
+        "index.html", "notes.html", "ai-help.html", "study-guide.html"))
     ver = _content_version(web_app_js, core, ai_help_js, i18n_js, notes_js, notes_page_js,
                            examples_js, pages_html, progress_js, desmos_js)
     (OUT / "core_bundle.js").write_text(
@@ -509,6 +513,11 @@ def main():
     for js in ("ai-help.js", "notes-page.js", "desmos.js", "desmos-config.js"):
         if (web / js).exists():
             (OUT / js).write_text((web / js).read_text(encoding="utf-8"), encoding="utf-8")
+    # 期末复习自查表：MathJax 已内联、零外部脚本，原样复制即可（?v 由 notes.js
+    # 里的入口链接承载，整站版本戳已把本页源码计入）。
+    if (web / "study-guide.html").exists():
+        (OUT / "study-guide.html").write_text(
+            (web / "study-guide.html").read_text(encoding="utf-8"), encoding="utf-8")
     # Service Worker：缓存同源 /pyodide/*，二次访问（含离线）秒开。
     # SW 的更新走浏览器自身机制（字节相同不会重新激活），不需要 ?v。
     if (web / "sw.js").exists():
