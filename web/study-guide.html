@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>线性代数 Study Guide · 37 篇讲义速查</title>
+<title>线性代数 Study Guide · 40 篇讲义速查</title>
 <script>
   window.MathJax = {
     tex: { inlineMath: [['\\(', '\\)'], ['$', '$']],
@@ -88,7 +88,7 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 <body>
 <header><div class="hrow">
   <h1>线性代数 Study Guide</h1>
-  <span class="sub">37 篇讲义 · 离线可用</span>
+  <span class="sub">40 篇讲义 · 离线可用</span>
   <span class="spacer"></span>
   <a href="notes.html#study-guide" style="color:var(--accent);font-size:13px;white-space:nowrap">← 返回讲义</a>
   <input id="q" type="search" placeholder="搜索知识点 / 公式 / 关键词…" autocomplete="off">
@@ -96,7 +96,7 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
   <button class="tbtn" id="theme">浅色</button>
 </div></header>
 <div class="wrap">
-  <nav id="nav"><a href="#grp-速查">速查<span>1</span></a><a href="#grp-基础与运算">基础与运算<span>4</span></a><a href="#grp-行列式">行列式<span>4</span></a><a href="#grp-向量空间与基">向量空间与基<span>4</span></a><a href="#grp-秩与零度">秩与零度<span>3</span></a><a href="#grp-可逆性">可逆性<span>2</span></a><a href="#grp-线性变换">线性变换<span>1</span></a><a href="#grp-正交性与子空间">正交性与子空间<span>6</span></a><a href="#grp-特征值与对角化">特征值与对角化<span>7</span></a><a href="#grp-进阶分解">进阶分解<span>3</span></a><a href="#grp-速查与练习">速查与练习<span>2</span></a></nav>
+  <nav id="nav"><a href="#grp-速查">速查<span>1</span></a><a href="#grp-基础与运算">基础与运算<span>4</span></a><a href="#grp-行列式">行列式<span>4</span></a><a href="#grp-向量空间与基">向量空间与基<span>4</span></a><a href="#grp-秩与零度">秩与零度<span>3</span></a><a href="#grp-可逆性">可逆性<span>2</span></a><a href="#grp-线性变换">线性变换<span>1</span></a><a href="#grp-正交性与子空间">正交性与子空间<span>6</span></a><a href="#grp-特征值与对角化">特征值与对角化<span>7</span></a><a href="#grp-进阶分解">进阶分解<span>3</span></a><a href="#grp-拓展（不考）">拓展（不考）<span>2</span></a><a href="#grp-速查与练习">速查与练习<span>3</span></a></nav>
   <main id="main">
     <section class="group" id="grp-速查"><h2 class="gh"><span class="gh-dot"></span>速查<span class="gcount">1 篇</span></h2><div class="cards"><details class="card" id="card-formulas" data-idx="0">
 <summary><span class="num">01</span><span class="ctitle">公式合集：一张纸装下整门线代</span><span class="ctag">速查</span></summary>
@@ -732,7 +732,39 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 <li><b>数值秩</b>：σᵢ 小到接近 0 的方向几乎被压没，矩阵就病态。</li>
 </ul>
 <div class="toc-mini"><span>本节结构：</span>分解长什么样 · 怎么算出来：三步 · 和四个子空间严丝合缝 · 完整算一个：A = [[1,1],[0,0]] · 它能干什么 · 千万别和特征值搞混</div>
-</div></details></div></section><section class="group" id="grp-速查与练习"><h2 class="gh"><span class="gh-dot"></span>速查与练习<span class="gcount">2 篇</span></h2><div class="cards"><details class="card" id="card-glossary" data-idx="25">
+</div></details></div></section><section class="group" id="grp-拓展（不考）"><h2 class="gh"><span class="gh-dot"></span>拓展（不考）<span class="gcount">2 篇</span></h2><div class="cards"><details class="card" id="card-ls-applications" data-idx="38">
+<summary><span class="num">39</span><span class="ctitle">最小二乘用在哪：曲线拟合与傅里叶系数</span><span class="ctag">拓展</span></summary>
+<div class="cbody">
+<p class="lead">最小二乘不是考试重点，但它是「用正交性做近似」的通用机器：拟合直线是解正规方程，傅里叶系数只是把坐标轴换成一组正交函数。</p>
+<div class="sec-label">关键公式</div><div class="maths">
+\[A = \begin{pmatrix}1 & 0\\1 & 1\\1 & 2\end{pmatrix},\quad b = (1,3,2),\quad A\cdot c = b \text{无解}\]
+\[A^{\mathsf T}A=\begin{bmatrix}3&3\\3&5\end{bmatrix},\quad A^{\mathsf T}b=\begin{bmatrix}6\\7\end{bmatrix},\quad \hat c=\begin{bmatrix}3/2\\1/2\end{bmatrix}\]
+\[u_0=(1,1,1,1),\quad u_1=(1,0,-1,0),\quad u_2=(0,1,0,-1),\quad u_i\cdot u_j=0\ (i\ne j)\]
+\[c_j=\frac{b\cdot u_j}{u_j\cdot u_j}\]
+</div>
+<div class="sec-label">要点</div><ul class="pts">
+<li><b>曲线拟合</b>：基不正交（1 和 x 不垂直），所以要解 AᵀAĉ = Aᵀb。</li>
+<li><b>傅里叶</b>：基正交，AᵀA 变成对角阵，正规方程退化成逐个点积 —— 算得飞快。</li>
+<li>两者是同一件事：<a href='#least-squares'>《最小二乘》</a>把 b 投影到 A 的列空间，只是「列空间」有时由数据列张成、有时由函数张成。</li>
+</ul>
+<div class="toc-mini"><span>本节结构：</span>先说清楚：这篇不考 · 应用一：用直线拟合数据 · 应用二：傅里叶系数 = 正交基上的坐标 · 一句话把两者连起来</div>
+</div></details>
+<details class="card" id="card-markov-chain" data-idx="39">
+<summary><span class="num">40</span><span class="ctitle">Markov 链与矩阵幂：用 Aᵏ 预测长期行为</span><span class="ctag">拓展</span></summary>
+<div class="cbody">
+<p class="lead">考完对角化就能看懂一个很实用的东西：Population 按固定比例流动时，第 k 步就是 Pᵏ 乘初始向量；而 Pᵏ 完全由特征值决定，长期会收敛到特征值 1 对应的稳态。</p>
+<div class="sec-label">关键公式</div><div class="maths">
+\[P=\begin{bmatrix}0.8&0.3\\0.2&0.7\end{bmatrix},\qquad x_{k+1}=P\,x_k\]
+\[P=S\begin{bmatrix}1&0\\0&0.5\end{bmatrix}S^{-1},\qquad S=\begin{bmatrix}3&1\\2&-1\end{bmatrix}\]
+\[x_k=\begin{bmatrix}0.6+0.4\cdot 0.5^k\\0.4-0.4\cdot 0.5^k\end{bmatrix}\xrightarrow[k\to\infty]{}\begin{bmatrix}0.6\\0.4\end{bmatrix}\]
+</div>
+<div class="sec-label">要点</div><ul class="pts">
+<li>总有一个特征值 1（列和为 1 保证）， eigenvector 给稳态。</li>
+<li>另一个特征值 |λ₂| &lt; 1 时，λ₂ᵏ → 0，系统一定收敛；越接近 0 收敛越快。</li>
+<li>如果还有别的特征值模长接近 1，收敛就很慢 —— 这正是<a href='#diagonalize'>《对角化与 Aᵏ》</a>里「长期行为由最大特征值主导」的另一面。</li>
+</ul>
+<div class="toc-mini"><span>本节结构：</span>先说清楚：这篇不考 · 一个两状态的例子 · 为什么它会稳定：特征值 · 关键在「第二个特征值」</div>
+</div></details></div></section><section class="group" id="grp-速查与练习"><h2 class="gh"><span class="gh-dot"></span>速查与练习<span class="gcount">3 篇</span></h2><div class="cards"><details class="card" id="card-glossary" data-idx="25">
 <summary><span class="num">26</span><span class="ctitle">术语速查：把这一章的名词串成一张网</span><span class="ctag">术语</span></summary>
 <div class="cbody">
 <p class="lead">dim / rank / nullity / span / basis / Col / Row / Nul —— 一次分清它们各自是什么「种类」的东西。</p>
@@ -762,11 +794,27 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 <li>每份作业都有 PDF 题目和 HTML 详解，可以先用 LA-Helper 算出结果，再对照解答检查关键步骤。</li>
 </ul>
 <div class="toc-mini"><span>本节结构：</span>LA-hw：线代作业与解答</div>
+</div></details>
+<details class="card" id="card-final-review" data-idx="37">
+<summary><span class="num">38</span><span class="ctitle">期末复习自查：37 篇讲义速查</span><span class="ctag">复习</span></summary>
+<div class="cbody">
+<p class="lead">把整门课的知识压缩成一张可搜索、可折叠的速查表：每篇一句话核心 + 关键公式 + 要点，考前自己过一遍，哪里卡就回来看对应讲义。</p>
+<div class="sec-label">要点</div><ul class="pts">
+<li>打开<a href='study-guide.html' target='_blank' rel='noopener noreferrer'>《期末复习自查表》</a>：37 篇讲义按 11 个主题分组，点标题展开卡片。</li>
+<li>顶部搜索框支持关键词和公式：输入「特征值」「QR」「det」即时筛选，命中的卡片自动展开。</li>
+<li>每张卡片只留最核心的：一句话直觉、关键公式、要点清单 —— 想深入就按卡片里的链接回到对应讲义。</li>
+<li>单文件、零网络请求，<b>断网也能看</b>；右上角可切浅色/深色主题。</li>
+<li>能不能不看公式说出 det、秩、可逆、线性无关之间怎么互相推出？</li>
+<li>特征值、特征多项式、代数/几何重数、对角化条件能否连成一条线？</li>
+<li>投影、Gram-Schmidt、QR、最小二乘四种做法分别在解决什么问题？</li>
+<li>看到一道题，能不能先判断它该用哪一类工具，再动手算？</li>
+</ul>
+<div class="toc-mini"><span>本节结构：</span>怎么用 · 自查清单</div>
 </div></details></div></section>
     <div class="empty" id="empty" hidden>没有匹配的知识点，换个关键词试试。</div>
   </main>
 </div>
-<footer>数据源：LA Helper 的 37 篇双语讲义 · 公式由 MathJax 渲染 · 单文件，零网络请求</footer>
+<footer>数据源：LA Helper 的 40 篇双语讲义 · 公式由 MathJax 渲染 · 单文件，零网络请求</footer>
 <script>
 (function(){
   var q=document.getElementById('q'), cards=[].slice.call(document.querySelectorAll('.card')),
