@@ -39,7 +39,7 @@ PYODIDE_MIRRORS = [
 
 def _content_version(web_app_js, core, ai_help_js="", i18n_js="", notes_js="",
                      notes_page_js="", examples_js="", pages_html="", progress_js="",
-                     desmos_js=""):
+                     desmos_js="", favicon_bytes=b""):
     """Short hash of the bundled JS so the cache-bust query changes whenever the
     shipped code changes (a git hash would lag one commit behind the build).
 
@@ -52,10 +52,14 @@ def _content_version(web_app_js, core, ai_help_js="", i18n_js="", notes_js="",
 
     desmos_js：讲义里的交互式 Desmos 图形加载器，只在 notes.html 用到；
     它一旦改动也要换 ?v，否则重新部署后浏览器仍用旧的 desmos.js。
+
+    favicon_bytes：站点图标（favicon.ico）也计入哈希 —— 换图标时若不换 ?v，
+    浏览器会一直用缓存里的旧图标。
     """
     blob = (json.dumps(core, ensure_ascii=False) + BRIDGE + web_app_js
             + ai_help_js + i18n_js + notes_js + notes_page_js + examples_js
-            + pages_html + progress_js + desmos_js)
+            + pages_html + progress_js + desmos_js
+            + hashlib.sha1(favicon_bytes).hexdigest())
     return hashlib.sha1(blob.encode("utf-8")).hexdigest()[:8]
 
 
@@ -99,6 +103,9 @@ def build_index(html, ver=""):
     # 给本地脚本加 ?v=... 版本号，强制浏览器在重新部署后拉取最新 JS，
     # 避免旧 la-bridge.js（带 bug 的桥）被长期缓存导致页面显示 undefined。
     q = f"?v={ver}" if ver else ""
+    # 站点图标也带版本戳：换 favicon 后浏览器会重新拉取而不是用旧缓存。
+    html = html.replace('<link rel="icon" href="favicon.ico">',
+                        f'<link rel="icon" href="favicon.ico{q}">')
     # 主页只留 i18n.js + examples.js：讲义（notes.js）已搬到独立的 notes.html。
     # pyodide.js 不再写死成 <script> 标签（挂起会卡死后面所有脚本），
     # 由 la-bridge.js 动态加载并可在镜像间切换。
@@ -470,8 +477,9 @@ def main():
     # 页面内容也会更新，所以计入源码哈希，改它时整站版本戳一起变。
     pages_html = "".join(_read(n) for n in (
         "index.html", "notes.html", "ai-help.html", "study-guide.html"))
+    favicon_bytes = (web / "favicon.ico").read_bytes() if (web / "favicon.ico").exists() else b""
     ver = _content_version(web_app_js, core, ai_help_js, i18n_js, notes_js, notes_page_js,
-                           examples_js, pages_html, progress_js, desmos_js)
+                           examples_js, pages_html, progress_js, desmos_js, favicon_bytes)
     (OUT / "core_bundle.js").write_text(
         "window.LA_CORE_FILES = " + json.dumps(core, ensure_ascii=False) + ";\n",
         encoding="utf-8",
@@ -498,6 +506,8 @@ def main():
         for name in scripts:
             html_text = html_text.replace(
                 f'<script src="{name}"></script>', f'<script src="{name}{q}"></script>')
+        html_text = html_text.replace('<link rel="icon" href="favicon.ico">',
+                                      f'<link rel="icon" href="favicon.ico{q}">')
         return html_text
 
     for page, scripts in (
@@ -516,8 +526,13 @@ def main():
     # 期末复习自查表：MathJax 已内联、零外部脚本，原样复制即可（?v 由 notes.js
     # 里的入口链接承载，整站版本戳已把本页源码计入）。
     if (web / "study-guide.html").exists():
-        (OUT / "study-guide.html").write_text(
-            (web / "study-guide.html").read_text(encoding="utf-8"), encoding="utf-8")
+        sg = (web / "study-guide.html").read_text(encoding="utf-8")
+        sg = sg.replace('<link rel="icon" href="favicon.ico">',
+                        f'<link rel="icon" href="favicon.ico{q}">')
+        (OUT / "study-guide.html").write_text(sg, encoding="utf-8")
+    # 站点图标：原样复制，四个页面都用 ?v 引用它
+    if (web / "favicon.ico").exists():
+        (OUT / "favicon.ico").write_bytes((web / "favicon.ico").read_bytes())
     # Service Worker：缓存同源 /pyodide/*，二次访问（含离线）秒开。
     # SW 的更新走浏览器自身机制（字节相同不会重新激活），不需要 ?v。
     if (web / "sw.js").exists():
