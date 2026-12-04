@@ -163,9 +163,19 @@
     const planned = chips.filter((c) => c.dataset.state === "planned").length;
     const stats = view.querySelector("[data-map-stats]");
     if (stats) {
-      stats.textContent = tr("notes.mapStats", {
-        n: linked.length, m: chips.length, u: unread, p: planned,
-      });
+      stats.textContent = planned === 0
+        ? tr("notes.mapComplete")
+        : tr("notes.mapStats", {
+            n: linked.length, m: chips.length, u: unread, p: planned,
+          });
+    }
+    // 全部写完时「待补」筛选没有任何内容，隐藏它，避免点出空页面。
+    view.querySelectorAll(".map-filter[data-filter=planned]").forEach((b) => {
+      b.hidden = planned === 0;
+    });
+    if (planned === 0 && mapFilter === "planned") {
+      mapFilter = "all";
+      applyTopicFilter();
     }
   }
 

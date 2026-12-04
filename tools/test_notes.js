@@ -144,8 +144,15 @@ if (!T || !Array.isArray(T.zh) || !Array.isArray(T.en)) {
   if (dup.length) tBad.push(`同一篇被列了多次：${[...new Set(dup)].join(", ")}`);
   const missing = zhIds.filter((id) => !linked.includes(id));
   if (missing.length) tBad.push(`讲义没被清单收编：${missing.join(", ")}`);
+  // 零待补是合法状态（全部写完）：此时地图要显示完成态文案，且不能留一个
+  // 点了没内容的「待补」筛选按钮 —— 对应 i18n.notes.mapComplete 与 notes-page.js。
   const planned = flatIds("zh").filter((id) => !id).length;
-  if (planned === 0) tBad.push("没有任何「待补」条目，缺口视图会失去意义");
+  if (planned === 0) {
+    const i18n = fs.readFileSync(path.join(__dirname, "..", "web", "i18n.js"), "utf8");
+    if (!/"notes\.mapComplete"\s*:/.test(i18n)) tBad.push("零待补时缺 notes.mapComplete 文案");
+    const page = fs.readFileSync(path.join(__dirname, "..", "web", "notes-page.js"), "utf8");
+    if (page.indexOf('planned === 0') < 0) tBad.push("零待补时未隐藏待补筛选按钮");
+  }
 }
 check(tBad.length === 0, tBad.length ? tBad.join("; ")
   : `全部 ${T && T.zh ? T.zh.length : 0} 组 / ${flatIds("zh").length} 个知识点合法`);
