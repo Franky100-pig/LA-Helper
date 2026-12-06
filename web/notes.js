@@ -1999,6 +1999,43 @@ window.LA_NOTES = {
         { tip: "想验算：A = [[5,1],[−1,3]] 的 A² = [[24,8],[−8,8]]；用公式 J² = [[16,8],[0,16]]，再 PJ²P⁻¹ 得到同样的结果。想知道「为什么重根不可怕、方向不够才可怕」，回看<a href='#mult'>《代数重数 vs 几何重数》</a>。" },
       ],
     },
+    {
+      id: "hill-cipher",
+      title: "线性代数在密码学中的应用：Hill 密码",
+      tag: "拓展",
+      cat: "enrich",
+      lead: "把字母变成数字、把一组字母变成向量，再用一个可逆矩阵做乘法——这就是 Hill 密码。解密就是乘它的逆矩阵，而“密钥能不能用”恰好由行列式决定。",
+      blocks: [
+        { h: "先说清楚：这篇不考" },
+        "考试到对角化为止。这篇和 QR、SVD 一样属于拓展 —— 它把考纲里的<b>矩阵乘法、行列式、逆矩阵</b>串成一个真正能玩的应用：一份用线代做的加密/解密小项目。",
+        { h: "第一步：把文字变成数字" },
+        "最简单地，令 A = 0, B = 1, …, Z = 25。一次处理两个字母，把明文分成向量：比如 “HI” = (7, 8)，“ACT” = (0, 2), (19, 22)（T = 19，把剩下一位用 X = 23 补齐）。",
+        { h: "第二步：选一个可逆矩阵当密钥" },
+        "取 K = [[3,3],[2,5]]。加密就是把每个列向量左乘 K，再把结果模 26（只留 0–25，对应回字母）：",
+        { tex: "c \\equiv K\\,m \\pmod{26}" },
+        "用 “HI” = (7,8) 算一遍：",
+        { tex: "K\\begin{bmatrix}7\\\\8\\end{bmatrix}=\\begin{bmatrix}3\\cdot7+3\\cdot8\\\\2\\cdot7+5\\cdot8\\end{bmatrix}=\\begin{bmatrix}45\\\\54\\end{bmatrix}\\equiv\\begin{bmatrix}19\\\\2\\end{bmatrix}\\pmod{26}" },
+        "19 = T、2 = C，所以 “HI” 被加密成 “TC”。",
+        { h: "第三步：解密 = 乘逆矩阵" },
+        "密钥矩阵在模 26 下的逆矩阵是 K⁻¹ = [[15,17],[20,9]]（下面解释怎么来的）。把密文 (19,2) 乘回去：",
+        { tex: "K^{-1}\\begin{bmatrix}19\\\\2\\end{bmatrix}=\\begin{bmatrix}15\\cdot19+17\\cdot2\\\\20\\cdot19+9\\cdot2\\end{bmatrix}=\\begin{bmatrix}319\\\\398\\end{bmatrix}\\equiv\\begin{bmatrix}7\\\\8\\end{bmatrix}\\pmod{26}" },
+        "正好回到 (7,8) = “HI”。验证 K·K⁻¹ ≡ I (mod 26)，就是可逆矩阵定义 A·A⁻¹ = I 的模运算版本。",
+        { h: "关键：为什么 det 决定密钥能不能用" },
+        "2×2 逆矩阵公式 A⁻¹ = (1/det)·[[d,−b],[−c,a]] 在这里照样成立，只是“除以 det”要改成<b>乘 det 在模 26 下的逆元</b>。",
+        { ul: [
+          "K 的 det = 3×5 − 3×2 = 9；gcd(9, 26) = 1，所以 9 在模 26 下有逆元：9 × 3 = 27 ≡ 1，即 det⁻¹ = 3。",
+          "K⁻¹ ≡ 3·[[5,−3],[−2,3]] ≡ [[15,17],[20,9]] (mod 26)（负数 −3 ≡ 23、−2 ≡ 24，再取模）。",
+          "<b>如果 gcd(det K, 26) ≠ 1，K 在模 26 下不可逆</b>，密文就解不回来 —— 这和考纲里“det ≠ 0 才可逆”是同一个判断，只是模运算多了一个“与 26 互素”的条件。",
+        ] },
+        { h: "为什么这是一个好 project" },
+        { ul: [
+          "它用到了整整一条考纲链：<a href='#matops'>矩阵乘法</a> → <a href='#det'>行列式</a> → <a href='#inverse'>逆矩阵</a>，每一步都有可见的结果。",
+          "加密一串文字、再用逆矩阵解回来，是能当场演示的“有用”结果，比孤立算题更有 project 感。",
+          "还能继续深挖：换更大的密钥矩阵、讨论为什么 det 与 26 不互素就失败、比较它和现代密码的差距（线性变换太规律，容易被已知明文攻击）。",
+        ] },
+        { tip: "想动手：把 K = [[3,3],[2,5]] 填进计算器算「逆矩阵」，得到普通实数下的 (1/9)·[[5,−3],[−2,3]]；再按上面的步骤把 1/9 换成模逆 3，就得到模 26 的 K⁻¹ = [[15,17],[20,9]]。" },
+      ],
+    },
   ],
 
   en: [
@@ -3649,6 +3686,43 @@ window.LA_NOTES = {
         { tip: "Check it: for A = [[5,1],[−1,3]], A² = [[24,8],[−8,8]]. The formula gives J² = [[16,8],[0,16]], and PJ²P⁻¹ matches. For \"why repeated roots are fine but too few directions are not\", revisit <a href='#mult'>\"Algebraic vs geometric multiplicity\"</a>." },
       ],
     },
+    {
+      id: "hill-cipher",
+      title: "Linear algebra in cryptography: the Hill cipher",
+      tag: "Enrichment",
+      cat: "enrich",
+      lead: "Turn letters into numbers, a group of letters into a vector, then multiply by an invertible matrix — that's the Hill cipher. Decryption is multiplication by the inverse, and whether a key works is decided by its determinant.",
+      blocks: [
+        { h: "First: this is not examined" },
+        "The exam stops at diagonalisation. Like QR and SVD, this is enrichment — it chains together <b>matrix multiplication, determinants and inverses</b> from the syllabus into an actual encryption/decryption project you can play with.",
+        { h: "Step 1: turn text into numbers" },
+        "The simplest encoding is A = 0, B = 1, …, Z = 25. Process two letters at a time as a vector: e.g. \"HI\" = (7, 8), \"ACT\" = (0, 2), (19, 22) (T = 19; pad the last pair with X = 23).",
+        { h: "Step 2: pick an invertible matrix as the key" },
+        "Take K = [[3,3],[2,5]]. Encryption multiplies each column vector by K, then reduces mod 26 (back to 0–25, hence letters):",
+        { tex: "c \\equiv K\\,m \\pmod{26}" },
+        "Encrypt \"HI\" = (7,8):",
+        { tex: "K\\begin{bmatrix}7\\\\8\\end{bmatrix}=\\begin{bmatrix}3\\cdot7+3\\cdot8\\\\2\\cdot7+5\\cdot8\\end{bmatrix}=\\begin{bmatrix}45\\\\54\\end{bmatrix}\\equiv\\begin{bmatrix}19\\\\2\\end{bmatrix}\\pmod{26}" },
+        "19 = T, 2 = C, so \"HI\" becomes \"TC\".",
+        { h: "Step 3: decryption = multiply by the inverse" },
+        "The key's inverse mod 26 is K⁻¹ = [[15,17],[20,9]] (derived below). Multiply the ciphertext (19,2) back:",
+        { tex: "K^{-1}\\begin{bmatrix}19\\\\2\\end{bmatrix}=\\begin{bmatrix}15\\cdot19+17\\cdot2\\\\20\\cdot19+9\\cdot2\\end{bmatrix}=\\begin{bmatrix}319\\\\398\\end{bmatrix}\\equiv\\begin{bmatrix}7\\\\8\\end{bmatrix}\\pmod{26}" },
+        "Exactly (7,8) = \"HI\". Checking K·K⁻¹ ≡ I (mod 26) is the modular version of the definition A·A⁻¹ = I.",
+        { h: "Key point: the determinant decides if a key works" },
+        "The 2×2 formula A⁻¹ = (1/det)·[[d,−b],[−c,a]] still applies, except \"divide by det\" becomes <b>multiply by the inverse of det mod 26</b>.",
+        { ul: [
+          "det K = 3×5 − 3×2 = 9; gcd(9, 26) = 1, so 9 has an inverse mod 26: 9 × 3 = 27 ≡ 1, i.e. det⁻¹ = 3.",
+          "K⁻¹ ≡ 3·[[5,−3],[−2,3]] ≡ [[15,17],[20,9]] (mod 26) (negative entries −3 ≡ 23, −2 ≡ 24, then reduce).",
+          "<b>If gcd(det K, 26) ≠ 1, K is not invertible mod 26</b> and the ciphertext cannot be recovered — the same test as \"det ≠ 0 means invertible\" from the syllabus, with an extra \"coprime to 26\" condition from modular arithmetic.",
+        ] },
+        { h: "Why this makes a good project" },
+        { ul: [
+          "It uses a whole chain from the syllabus: <a href='#matops'>matrix multiplication</a> → <a href='#det'>determinants</a> → <a href='#inverse'>inverses</a>, each with a visible result.",
+          "Encrypting a message and recovering it with the inverse is a demonstrable, \"useful\" outcome — more project-like than isolated exercises.",
+          "There is room to go deeper: larger key matrices, why det not coprime to 26 fails, and how it compares with modern ciphers (linear maps are too regular and vulnerable to known-plaintext attacks).",
+        ] },
+        { tip: "Try it: put K = [[3,3],[2,5]] into the calculator and run \"Inverse\" to get (1/9)·[[5,−3],[−2,3]] over the reals; then replace 1/9 by the modular inverse 3 as above to get K⁻¹ = [[15,17],[20,9]] mod 26." },
+      ],
+    },
   ],
 };
 
@@ -3698,6 +3772,7 @@ window.LA_NOTES = {
     "ls-applications": { op: "solve", A: [["3", "3"], ["3", "5"]], B: [["6"], ["7"]] },
     "markov-chain":   { op: "eigen", A: [["0.8", "0.3"], ["0.2", "0.7"]] },
     "jordan-form": { op: "eigen", A: [["5", "1"], ["-1", "3"]] },
+    "hill-cipher": { op: "inverse", A: [["3", "3"], ["2", "5"]] },
     practice:     { op: "solve" },
   };
   for (const lang of ["zh", "en"]) {
@@ -4451,6 +4526,7 @@ window.LA_NOTES.TOPICS = {
     { g: "拓展（不考）", items: [
       { t: "最小二乘应用实例", id: "ls-applications" },
       { t: "Markov 链与矩阵幂", id: "markov-chain" },
+      { t: "Hill 密码（矩阵加密）", id: "hill-cipher" },
     ] },
     { g: "速查与练习", items: [
       { t: "术语速查", id: "glossary" },
@@ -4518,6 +4594,7 @@ window.LA_NOTES.TOPICS = {
     { g: "Enrichment (not examined)", items: [
       { t: "Least squares applications", id: "ls-applications" },
       { t: "Markov chains & matrix powers", id: "markov-chain" },
+      { t: "Hill cipher (matrix encryption)", id: "hill-cipher" },
     ] },
     { g: "Reference & practice", items: [
       { t: "Glossary of terms", id: "glossary" },
