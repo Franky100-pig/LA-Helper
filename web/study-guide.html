@@ -784,23 +784,25 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 <div class="toc-mini"><span>本节结构：</span>先说清楚：这篇不考 · 一个两状态的例子 · 为什么它会稳定：特征值 · 关键在「第二个特征值」</div>
 </div></details>
 <details class="card" id="card-hill-cipher" data-idx="41">
-<summary><span class="num">42</span><span class="ctitle">线性代数在密码学中的应用：Hill 密码</span><span class="ctag">拓展</span></summary>
+<summary><span class="num">42</span><span class="ctitle">Linear algebra in cryptography: the Hill cipher</span><span class="ctag">Enrichment</span></summary>
 <div class="cbody">
-<p class="lead">把字母变成数字、把一组字母变成向量，再用一个可逆矩阵做乘法——这就是 Hill 密码。解密就是乘它的逆矩阵，而“密钥能不能用”恰好由行列式决定。</p>
+<p class="lead">Turn letters into numbers, a group of letters into a vector, then multiply by an invertible matrix — that's the Hill cipher. Decryption multiplies by the inverse; cryptanalysis solves for the key from known plaintext–ciphertext pairs.</p>
 <div class="sec-label">关键公式</div><div class="maths">
-\[c \equiv K\,m \pmod{26}\]
-\[K\begin{bmatrix}7\\8\end{bmatrix}=\begin{bmatrix}3\cdot7+3\cdot8\\2\cdot7+5\cdot8\end{bmatrix}=\begin{bmatrix}45\\54\end{bmatrix}\equiv\begin{bmatrix}19\\2\end{bmatrix}\pmod{26}\]
-\[K^{-1}\begin{bmatrix}19\\2\end{bmatrix}=\begin{bmatrix}15\cdot19+17\cdot2\\20\cdot19+9\cdot2\end{bmatrix}=\begin{bmatrix}319\\398\end{bmatrix}\equiv\begin{bmatrix}7\\8\end{bmatrix}\pmod{26}\]
+\[K\begin{bmatrix}12\\0\end{bmatrix}=\begin{bmatrix}36\\24\end{bmatrix}\equiv\begin{bmatrix}10\\24\end{bmatrix}=(\mathrm{K,Y}),\qquad K\begin{bmatrix}19\\7\end{bmatrix}=\begin{bmatrix}78\\73\end{bmatrix}\equiv\begin{bmatrix}0\\21\end{bmatrix}=(\mathrm{A,V})\]
+\[K^{-1}\equiv 3\begin{bmatrix}5&-3\\-2&3\end{bmatrix}\equiv\begin{bmatrix}15&17\\20&9\end{bmatrix}\pmod{26}\]
+\[P=\begin{bmatrix}19&7\\7&4\end{bmatrix}\ (\mathrm{TH,HE}),\qquad C=\begin{bmatrix}10&23\\7&22\end{bmatrix}\ (\mathrm{KH,XW})\]
+\[A\equiv CP^{-1}\equiv\begin{bmatrix}9&3\\4&5\end{bmatrix}\pmod{26},\qquad A^{-1}\equiv\begin{bmatrix}23&7\\18&5\end{bmatrix}\pmod{26}\]
+\[SO\to\mathrm{SE},\ NA\to\mathrm{NA},\ FQ\to\mathrm{TO},\ CH\to\mathrm{RT},\ MW\to\mathrm{OO},\ PT\to\mathrm{KB},\ VE\to\mathrm{RI},\ VY\to\mathrm{BE}\]
 </div>
 <div class="sec-label">要点</div><ul class="pts">
-<li>K 的 det = 3×5 − 3×2 = 9；gcd(9, 26) = 1，所以 9 在模 26 下有逆元：9 × 3 = 27 ≡ 1，即 det⁻¹ = 3。</li>
-<li>K⁻¹ ≡ 3·[[5,−3],[−2,3]] ≡ [[15,17],[20,9]] (mod 26)（负数 −3 ≡ 23、−2 ≡ 24，再取模）。</li>
-<li><b>如果 gcd(det K, 26) ≠ 1，K 在模 26 下不可逆</b>，密文就解不回来 —— 这和考纲里“det ≠ 0 才可逆”是同一个判断，只是模运算多了一个“与 26 互素”的条件。</li>
-<li>它用到了整整一条考纲链：<a href='#matops'>矩阵乘法</a> → <a href='#det'>行列式</a> → <a href='#inverse'>逆矩阵</a>，每一步都有可见的结果。</li>
-<li>加密一串文字、再用逆矩阵解回来，是能当场演示的“有用”结果，比孤立算题更有 project 感。</li>
-<li>还能继续深挖：换更大的密钥矩阵、讨论为什么 det 与 26 不互素就失败、比较它和现代密码的差距（线性变换太规律，容易被已知明文攻击）。</li>
+<li>An encryption key works only if gcd(det A, 26) = 1 (det coprime to 26); otherwise A has no inverse mod 26 and ciphertext cannot be recovered — the same test as "det ≠ 0 means invertible", with an extra coprimality condition.</li>
+<li>For cryptanalysis the plaintext matrix P must also be invertible, otherwise C·P⁻¹ is undefined; if the two known plaintext vectors are linearly dependent, A cannot be recovered uniquely.</li>
+<li>The 2×2 inverse formula A⁻¹ = (1/det)·[[d,−b],[−c,a]] still applies, with "divide by det" replaced by "multiply by the modular inverse of det".</li>
+<li>It uses a whole chain from the syllabus: <a href='#matops'>matrix multiplication</a> → <a href='#det'>determinants</a> → <a href='#inverse'>inverses</a>, each with a visible result.</li>
+<li>Going from "design your own cipher" to "break someone else's" is a demonstrable, complete story — more project-like than isolated exercises.</li>
+<li>Room to go deeper: larger keys, what happens when det is not coprime to 26, and why linear maps are vulnerable to known-plaintext attacks compared with modern ciphers.</li>
 </ul>
-<div class="toc-mini"><span>本节结构：</span>先说清楚：这篇不考 · 第一步：把文字变成数字 · 第二步：选一个可逆矩阵当密钥 · 第三步：解密 = 乘逆矩阵 · 关键：为什么 det 决定密钥能不能用 · 为什么这是一个好 project</div>
+<div class="toc-mini"><span>本节结构：</span>First: this is not examined · Example 1: design a cipher and encrypt MATH · Example 2: break an intercepted message · Key point: the determinant decides everything · Why this makes a good project</div>
 </div></details></div></section><section class="group" id="grp-速查与练习"><h2 class="gh"><span class="gh-dot"></span>速查与练习<span class="gcount">3 篇</span></h2><div class="cards"><details class="card" id="card-glossary" data-idx="25">
 <summary><span class="num">26</span><span class="ctitle">术语速查：把这一章的名词串成一张网</span><span class="ctag">术语</span></summary>
 <div class="cbody">
