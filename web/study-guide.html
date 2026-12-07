@@ -768,20 +768,21 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 <div class="toc-mini"><span>本节结构：</span>先说清楚：这篇不考 · 应用一：用直线拟合数据 · 应用二：傅里叶系数 = 正交基上的坐标 · 一句话把两者连起来</div>
 </div></details>
 <details class="card" id="card-markov-chain" data-idx="39">
-<summary><span class="num">40</span><span class="ctitle">Markov 链与矩阵幂：用 Aᵏ 预测长期行为</span><span class="ctag">拓展</span></summary>
+<summary><span class="num">40</span><span class="ctitle">Markov 链与矩阵幂：预测长期行为</span><span class="ctag">拓展</span></summary>
 <div class="cbody">
-<p class="lead">考完对角化就能看懂一个很实用的东西：Population 按固定比例流动时，第 k 步就是 Pᵏ 乘初始向量；而 Pᵏ 完全由特征值决定，长期会收敛到特征值 1 对应的稳态。</p>
+<p class="lead">考完对角化就能看懂一个很实用的东西：第 k 步状态就是 Pᵏ 乘初始向量，而 Pᵏ 完全由特征值决定 —— 特征值 1 给稳态，另一个特征值决定收敛快慢。</p>
 <div class="sec-label">关键公式</div><div class="maths">
-\[P=\begin{bmatrix}0.8&0.3\\0.2&0.7\end{bmatrix},\qquad x_{k+1}=P\,x_k\]
-\[P=S\begin{bmatrix}1&0\\0&0.5\end{bmatrix}S^{-1},\qquad S=\begin{bmatrix}3&1\\2&-1\end{bmatrix}\]
-\[x_k=\begin{bmatrix}0.6+0.4\cdot 0.5^k\\0.4-0.4\cdot 0.5^k\end{bmatrix}\xrightarrow[k\to\infty]{}\begin{bmatrix}0.6\\0.4\end{bmatrix}\]
+\[x_1=\begin{bmatrix}0.4\\0.6\end{bmatrix},\quad x_2=\begin{bmatrix}0.46\\0.54\end{bmatrix},\quad x_3=\begin{bmatrix}0.454\\0.546\end{bmatrix},\quad x_4=\begin{bmatrix}0.4546\\0.5454\end{bmatrix},\quad x_5=\begin{bmatrix}0.45454\\0.54546\end{bmatrix}\]
+\[x_k=q-\frac{6}{11}\left(-\frac{1}{10}\right)^k\begin{bmatrix}-1\\1\end{bmatrix}=\begin{bmatrix}5/11+6(-1)^k/(11\cdot10^k)\\,6/11-6(-1)^k/(11\cdot10^k)\end{bmatrix}\xrightarrow[k\to\infty]{}\begin{bmatrix}5/11\\6/11\end{bmatrix}\]
+\[P=\begin{bmatrix}4/5&2/3\\1/5&1/3\end{bmatrix}\]
+\[q=\begin{bmatrix}10/13\\3/13\end{bmatrix}\approx\begin{bmatrix}0.769\\0.231\end{bmatrix}\]
 </div>
 <div class="sec-label">要点</div><ul class="pts">
-<li>总有一个特征值 1（列和为 1 保证）， eigenvector 给稳态。</li>
-<li>另一个特征值 |λ₂| &lt; 1 时，λ₂ᵏ → 0，系统一定收敛；越接近 0 收敛越快。</li>
-<li>如果还有别的特征值模长接近 1，收敛就很慢 —— 这正是<a href='#diagonalize'>《对角化与 Aᵏ》</a>里「长期行为由最大特征值主导」的另一面。</li>
+<li>总有一个特征值 1（列和为 1 保证），它的特征向量归一化就是稳态。</li>
+<li>另一个特征值 |λ₂| &lt; 1 时，λ₂ᵏ → 0，系统一定收敛；越接近 0 收敛越快。Q1 的 λ₂ = −0.1 收敛极快。</li>
+<li>作业第 3 题（<a href='project2-markov-chains.pdf' target='_blank' rel='noopener noreferrer'>PDF</a>）把这套方法用到九房间捕鼠器：把「被捕」设成吸收态 T，构造 10×10 矩阵，用 Pⁿx₀ 算 5/10/20 步后被捕的概率 —— 同一套工具，只是矩阵更大。</li>
 </ul>
-<div class="toc-mini"><span>本节结构：</span>先说清楚：这篇不考 · 一个两状态的例子 · 为什么它会稳定：特征值 · 关键在「第二个特征值」</div>
+<div class="toc-mini"><span>本节结构：</span>先说清楚：这篇不考 · 例一：状态向量与稳态（Q1） · 闭式解：对角化直接给出 xₖ · 例二：John 的心情（Q2） · 关键在「第二个特征值」</div>
 </div></details>
 <details class="card" id="card-hill-cipher" data-idx="41">
 <summary><span class="num">42</span><span class="ctitle">Linear algebra in cryptography: the Hill cipher</span><span class="ctag">Enrichment</span></summary>
