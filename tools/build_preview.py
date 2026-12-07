@@ -533,8 +533,8 @@ def main():
     # 站点图标：原样复制，四个页面都用 ?v 引用它
     if (web / "favicon.ico").exists():
         (OUT / "favicon.ico").write_bytes((web / "favicon.ico").read_bytes())
-    # 拓展讲义的附件（Hill 密码原始 Project PDF）：原样复制，讲义里直接链接。
-    for pdf in ("project1-cryptography.pdf",):
+    # 拓展讲义的附件（Hill 密码 / Markov 链原始 Project PDF）：原样复制，讲义里直接链接。
+    for pdf in ("project1-cryptography.pdf", "project2-markov-chains.pdf"):
         if (web / pdf).exists():
             (OUT / pdf).write_bytes((web / pdf).read_bytes())
     # Service Worker：缓存同源 /pyodide/*，二次访问（含离线）秒开。
