@@ -2041,6 +2041,24 @@ window.LA_NOTES = {
         { tip: "Try it: put K = [[3,3],[2,5]] into the calculator and run \"Inverse\" to get (1/9)·[[5,−3],[−2,3]] over the reals; then replace 1/9 by the modular inverse 3 as above. The full assignment is in the <a href='project1-cryptography.pdf' target='_blank' rel='noopener noreferrer'>original Project PDF</a>." },
       ],
     },
+    {
+      id: "final-mock",
+      title: "期末模拟小测：15 题自查",
+      tag: "复习",
+      cat: "review",
+      lead: "按老师 Day 1–4 复习结构出的一套小 mock：每题都是全新数字，先在纸上做，再展开对答案；哪里卡住就回对应讲义。",
+      blocks: [
+        { h: "怎么用" },
+        { ul: [
+          "打开<a href='mock-exam.html' target='_blank' rel='noopener noreferrer'>《期末模拟小测》</a>：15 题按 Day 1–4 分组，覆盖方程组、LU/行列式/伴随、子空间与变换、特征值与对角化。",
+          "每题答案默认折叠 —— 先自己完整做完，再点 Solution 对照步骤，别一题一题边做边看。",
+          "数字全部经过符号计算验证；做错的话，错误类型通常对应讲义里的某个坑（换基方向、列取原矩阵主元列、D 与 P 的顺序）。",
+          "单文件、零网络请求，断网也能做。",
+        ] },
+        "<a href='mock-exam.html' target='_blank' rel='noopener noreferrer'>打开《期末模拟小测》 →</a>",
+        { tip: "建议计时：Day 1–2 共 7 题 25 分钟，Day 3–4 共 8 题 30 分钟 —— 按考试节奏练，比刷题量更重要。" },
+      ],
+    },
   ],
 
   en: [
@@ -3733,6 +3751,24 @@ window.LA_NOTES = {
         { tip: "Try it: put K = [[3,3],[2,5]] into the calculator and run \"Inverse\" to get (1/9)·[[5,−3],[−2,3]] over the reals; then replace 1/9 by the modular inverse 3 as above. The full assignment is in the <a href='project1-cryptography.pdf' target='_blank' rel='noopener noreferrer'>original Project PDF</a>." },
       ],
     },
+    {
+      id: "final-mock",
+      title: "Final mock quiz: 15 self-check problems",
+      tag: "Review",
+      cat: "review",
+      lead: "A small mock built on the teacher's Day 1–4 review structure: all-new numbers, work each problem on paper first, then open the solution; whatever stalls you points back to a note.",
+      blocks: [
+        { h: "How to use it" },
+        { ul: [
+          "Open the <a href='mock-exam.html' target='_blank' rel='noopener noreferrer'>final mock quiz</a>: 15 problems grouped by Day 1–4, covering systems, LU/determinants/adjugate, spaces and transformations, eigenvalues and diagonalization.",
+          "Solutions are collapsed by default — finish the whole set first, then check steps one by one.",
+          "All numbers verified symbolically; mistakes usually map to a classic trap (change-of-basis direction, Col basis from the original matrix, D ordering vs P).",
+          "Single file, zero network requests — works offline.",
+        ] },
+        "<a href='mock-exam.html' target='_blank' rel='noopener noreferrer'>Open the final mock quiz →</a>",
+        { tip: "Suggested timing: Day 1–2 (7 problems) in 25 minutes, Day 3–4 (8 problems) in 30 minutes — practising at exam pace beats raw volume." },
+      ],
+    },
   ],
 };
 
@@ -4542,6 +4578,7 @@ window.LA_NOTES.TOPICS = {
       { t: "术语速查", id: "glossary" },
       { t: "更多练习题", id: "practice" },
       { t: "期末复习自查", id: "final-review" },
+      { t: "期末模拟小测", id: "final-mock" },
     ] },
   ],
   en: [
@@ -4610,6 +4647,7 @@ window.LA_NOTES.TOPICS = {
       { t: "Glossary of terms", id: "glossary" },
       { t: "More practice sets", id: "practice" },
       { t: "Final exam self-check", id: "final-review" },
+      { t: "Final mock quiz", id: "final-mock" },
     ] },
   ],
 };

@@ -525,11 +525,12 @@ def main():
             (OUT / js).write_text((web / js).read_text(encoding="utf-8"), encoding="utf-8")
     # 期末复习自查表：MathJax 已内联、零外部脚本，原样复制即可（?v 由 notes.js
     # 里的入口链接承载，整站版本戳已把本页源码计入）。
-    if (web / "study-guide.html").exists():
-        sg = (web / "study-guide.html").read_text(encoding="utf-8")
-        sg = sg.replace('<link rel="icon" href="favicon.ico">',
-                        f'<link rel="icon" href="favicon.ico{q}">')
-        (OUT / "study-guide.html").write_text(sg, encoding="utf-8")
+    for solo in ("study-guide.html", "mock-exam.html"):
+        if (web / solo).exists():
+            sg = (web / solo).read_text(encoding="utf-8")
+            sg = sg.replace('<link rel="icon" href="favicon.ico">',
+                            f'<link rel="icon" href="favicon.ico{q}">')
+            (OUT / solo).write_text(sg, encoding="utf-8")
     # 站点图标：原样复制，四个页面都用 ?v 引用它
     if (web / "favicon.ico").exists():
         (OUT / "favicon.ico").write_bytes((web / "favicon.ico").read_bytes())
