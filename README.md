@@ -274,7 +274,7 @@ If you would rather not make any network call, simply don't use the first two bu
 every other feature remains fully offline.
 
 ## Roadmap
-- [ ] More factorisations (QR / SVD), Gram-Schmidt, least squares
+- [x] More factorisations (QR / SVD), Gram-Schmidt, least squares
 - [x] Structured steps (per-step matrix snapshot and current pivot, with step-through / highlighting) — player and pivot highlighting are live on the web edition; the desktop playback controls are not built yet
 - [x] Import a matrix from a photo (Gemini vision, desktop + web)
 - [x] A worked example per operation, loadable in one click (desktop + web)
