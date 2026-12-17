@@ -671,14 +671,19 @@
       });
       const ht = document.createElement("div");
       ht.className = "search-hit-title";
-      ht.textContent = h.title;
+      ht.innerHTML = window.LA_NOTES.highlightText(h.title, q);
       const tag = document.createElement("span");
       tag.className = "badge";
-      tag.textContent = h.tag;
+      tag.innerHTML = window.LA_NOTES.highlightText(h.tag, q);
       ht.appendChild(tag);
       const lead = document.createElement("p");
-      lead.className = "search-hit-lead";
-      lead.innerHTML = h.lead;
+      if (h.snippet) {
+        lead.className = "search-hit-lead search-hit-snippet";
+        lead.innerHTML = window.LA_NOTES.highlightText(h.snippet, q);
+      } else {
+        lead.className = "search-hit-lead";
+        lead.innerHTML = window.LA_NOTES.highlightHtml(h.lead, q);
+      }
       card.appendChild(ht);
       card.appendChild(lead);
       view.appendChild(card);

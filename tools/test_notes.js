@@ -175,6 +175,32 @@ if (typeof S === "function") {
   check(S("EIGEN", "en").length === S("eigen", "en").length, "查询大小写不敏感");
   // 每条结果都带可跳转的 id / 展示字段
   check(S("矩阵", "zh").every((h) => h.id && h.title && h.tag), "结果带 id/title/tag");
+  // 正文命中片段：长文章里直接显示命中上下文，不只显示 lead
+  const bodyHit = S("前代", "zh");
+  check(bodyHit.some((h) => h.id === "lu" && h.snippet && h.snippet.indexOf("前代") >= 0),
+    "正文关键词命中时给出包含命中词的片段");
+  check(bodyHit.every((h) => typeof h.snippet === "string"), "snippet 字段总是字符串");
+  const enBody = S("forward substitution", "en");
+  check(enBody.some((h) => h.id === "lu" && h.snippet && /forward substitution/i.test(h.snippet)),
+    "英文正文命中片段保留大小写并含命中词");
+  // 高亮：纯文本先转义再加 <mark>，正则元字符按字面量处理
+  const HL = NOTES.highlightText;
+  check(typeof HL === "function" && NOTES.highlightHtml && NOTES.searchSnippet, "高亮/片段辅助函数已导出");
+  if (typeof HL === "function") {
+    check(HL("矩阵乘法", "乘法").indexOf("<mark class='search-mark'>乘法</mark>") >= 0,
+      "纯文本命中词包进 <mark>");
+    check(HL("<b>x</b> A.b", "a.b") === "&lt;b&gt;x&lt;/b&gt; <mark class='search-mark'>A.b</mark>",
+      "高亮先转义 HTML 且大小写不敏感、正则元字符按字面量处理");
+    check(HL("<img onerror=x>", "<") === "&lt;<mark class='search-mark'>img</mark> onerror=x&gt;"
+      || HL("<img onerror=x>", "<").indexOf("<img") < 0,
+      "查询里的 < 不会生成未转义标签");
+    check(NOTES.highlightHtml("<b>矩阵 乘法</b>", "乘法")
+      === "<b>矩阵 <mark class='search-mark'>乘法</mark></b>",
+      "highlightHtml 保留静态标签，只在文本节点里标");
+    const snip = NOTES.searchSnippet("前缀".repeat(30) + "目标词" + "后缀".repeat(30), "目标词");
+    check(snip.indexOf("目标词") >= 0 && snip.charAt(0) === "…" && snip.slice(-1) === "…",
+      "searchSnippet 取命中上下文并在两侧截断处加省略号");
+  }
 }
 
 // ---------------------------------------------------------------------------

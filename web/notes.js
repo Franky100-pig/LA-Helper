@@ -4448,6 +4448,81 @@ window.LA_NOTES.splitInlineMath = function (text) {
  * 返回 [{ id, title, tag, lead, score }]，按相关度排序（标题命中排前面）。
  * 纯函数、不碰 DOM，tools/test_notes.js 里直接验证。
  */
+// ---- 搜索展示辅助：高亮命中词 + 取正文命中片段 --------------------------
+// 这几个函数单独暴露，tools/test_notes.js 无需 DOM 就能验证转义与高亮安全。
+function _stripTags(s) {
+  return String(s == null ? "" : s).replace(/<[^>]*>/g, " ");
+}
+function _decodeEntities(s) {
+  return String(s == null ? "" : s)
+    .replace(/&nbsp;/g, " ")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&rarr;/g, "→").replace(/&times;/g, "×")
+    .replace(/&amp;/g, "&");
+}
+function _searchPlain(s) {
+  return _decodeEntities(_stripTags(s)).replace(/\s+/g, " ").trim();
+}
+function _escHtml(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function _escRe(s) {
+  return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/** 纯文本高亮：先把文本按 HTML 转义，再用 <mark> 包住命中词（大小写不敏感）。 */
+window.LA_NOTES.highlightText = function (text, query) {
+  const raw = String(text == null ? "" : text);
+  const q = String(query == null ? "" : query).trim();
+  if (!q) return _escHtml(raw);
+  const re = new RegExp(_escRe(q), "gi");
+  let out = "", last = 0, m;
+  while ((m = re.exec(raw))) {
+    if (!m[0].length) { re.lastIndex++; continue; }
+    out += _escHtml(raw.slice(last, m.index)) +
+      "<mark class='search-mark'>" + _escHtml(m[0]) + "</mark>";
+    last = m.index + m[0].length;
+  }
+  return out + _escHtml(raw.slice(last));
+};
+
+/** 带静态 HTML 标签的文本（如 lead 里的 <b>）高亮：只在文本节点里标，保留标签。 */
+window.LA_NOTES.highlightHtml = function (html, query) {
+  const src = String(html == null ? "" : html);
+  if (!String(query == null ? "" : query).trim()) return src;
+  return src.split(/(<[^>]+>)/g).map(function (part) {
+    if (!part) return "";
+    if (part.charAt(0) === "<" && part.charAt(part.length - 1) === ">") return part;
+    return window.LA_NOTES.highlightText(part, query);
+  }).join("");
+};
+
+/** 正文命中位置前后各取一段（默认 44 字符），两侧截断时加省略号。 */
+window.LA_NOTES.searchSnippet = function (text, query, radius) {
+  const plain = _searchPlain(text);
+  const q = String(query == null ? "" : query).trim().toLowerCase();
+  if (!plain || !q) return "";
+  const low = plain.toLowerCase();
+  const idx = low.indexOf(q);
+  if (idx < 0) return "";
+  const r = radius == null ? 44 : radius;
+  let start = Math.max(0, idx - r);
+  let end = Math.min(plain.length, idx + q.length + r);
+  // 英文尽量别从单词中间切断（中文没有空格，保持原样）
+  if (start > 0 && /[A-Za-z0-9]/.test(plain[start - 1]) && /[A-Za-z0-9]/.test(plain[start])) {
+    const sp = plain.indexOf(" ", start);
+    if (sp >= 0 && sp < idx) start = sp + 1;
+  }
+  if (end < plain.length && /[A-Za-z0-9]/.test(plain[end - 1]) && /[A-Za-z0-9]/.test(plain[end])) {
+    const sp = plain.lastIndexOf(" ", end);
+    if (sp > idx + q.length) end = sp;
+  }
+  return (start > 0 ? "…" : "") + plain.slice(start, end) + (end < plain.length ? "…" : "");
+};
+
 window.LA_NOTES.searchArticles = function (query, lang) {
   const q = String(query || "").trim().toLowerCase();
   if (!q) return [];
@@ -4460,27 +4535,49 @@ window.LA_NOTES.searchArticles = function (query, lang) {
   const blocksText = (blocks) => {
     let t = "";
     for (const b of blocks || []) {
-      if (typeof b === "string") t += " " + b.replace(/<[^>]*>/g, "");
-      else if (b.h) t += " " + b.h;
-      else if (b.ul) t += " " + b.ul.join(" ");
+      if (typeof b === "string") t += " " + _stripTags(b);
+      else if (b.h) t += " " + _stripTags(b.h);
+      else if (b.ul) t += " " + b.ul.map(_stripTags).join(" ");
       else if (b.formula) t += " " + b.formula;
       else if (b.tex) t += " " + b.tex;
-      else if (b.tip) t += " " + b.tip;
+      else if (b.tip) t += " " + _stripTags(b.tip);
     }
-    return t;
+    return _decodeEntities(t);
   };
-  const plain = (s) => String(s || "").replace(/<[^>]*>/g, "").toLowerCase();
+  // 片段优先从正文叙述里取（标题 / 段落 / 列表 / 提示），公式源码不作为展示片段。
+  const proseText = (blocks) => {
+    const bits = [];
+    for (const b of blocks || []) {
+      if (typeof b === "string") bits.push(b);
+      else if (b.h) bits.push(b.h);
+      else if (b.ul) bits.push.apply(bits, b.ul);
+      else if (b.tip) bits.push(b.tip);
+    }
+    return bits.map(_searchPlain).filter(Boolean).join(" ");
+  };
+  const plain = (s) => _searchPlain(s).toLowerCase();
   const out = [];
   for (const a of list) {
     const title = plain(a.title), tag = plain(a.tag), lead = plain(a.lead);
-    const name = plain(topicName[a.id] || ""), body = blocksText(a.blocks).toLowerCase();
+    const name = plain(topicName[a.id] || "");
+    const allBody = blocksText(a.blocks), body = allBody.toLowerCase();
     let score = 0;
     if (title.indexOf(q) >= 0) score += 100;
     if (name.indexOf(q) >= 0) score += 60;
     if (tag.indexOf(q) >= 0) score += 40;
     if (lead.indexOf(q) >= 0) score += 20;
     if (body.indexOf(q) >= 0) score += 10;
-    if (score) out.push({ id: a.id, title: a.title, tag: a.tag, lead: a.lead, score: score });
+    if (!score) continue;
+    let snippet = "";
+    if (body.indexOf(q) >= 0) {
+      const prose = proseText(a.blocks);
+      if (prose.toLowerCase().indexOf(q) >= 0) {
+        snippet = window.LA_NOTES.searchSnippet(prose, q);
+      } else {
+        snippet = window.LA_NOTES.searchSnippet(allBody, q);
+      }
+    }
+    out.push({ id: a.id, title: a.title, tag: a.tag, lead: a.lead, score: score, snippet: snippet });
   }
   out.sort((x, y) => y.score - x.score);
   return out;
