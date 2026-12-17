@@ -82,47 +82,25 @@
 /* ---------------------------------------------------------------------------
  * 学习路径：推荐的阅读顺序（不含 glossary / practice）。「下一篇」推荐和首页
  * 的进度条都按这条路径走。放在 progress.js 而不是 notes.js，是因为主页不加载
- * notes.js，但进度条要用它。顺序即教学顺序：乘法 → 点积 → 行列式 → 求逆 →
- * 正交矩阵 → 正交投影 → Gram-Schmidt → 秩与零度 → 空间 → 换基 → 变换 →
- * 特征值 → 特征方程 → 手算 → 相似 → 对角化 → 复特征值。
+ * notes.js，但进度条要用它。顺序即教学顺序：Day 1 线性方程组与矩阵运算 →
+ * Day 2 行列式、可逆与伴随 → Day 3 空间、基、秩与线性变换 →
+ * Day 4 特征值、重数与对角化 → 正交、最小二乘与矩阵分解。
  * ------------------------------------------------------------------------- */
 (function () {
   "use strict";
   const PATH = [
-    "matmul",
-    "linsys",
-    "lindep",
-    "dot-product",
-    "row-reduction",
-    "det-geometry",
-    "cramer",
-    "cofactor",
-    "adjugate",
-    "singular",
-    "orthogonal",
-    "projection",
-    "gram-schmidt",
-    "orthonormal-basis",
-    "orthogonal-complement",
-    "four-spaces",
-    "rank",
-    "nullity",
-    "rank-nullity",
-    "vectorspace",
-    "basis",
-    "spaces",
-    "change-basis",
-    "transform",
-    "eigen",
-    "charpoly",
-    "mult",
-    "eigen-howto",
-    "similar",
-    "diagonalize",
-    "complex-eigen",
-    "least-squares",
-    "qr-decomposition",
-    "svd",
+    // Day 1 · 线性方程组与矩阵运算
+    "linsys", "lindep", "matmul",
+    // Day 2 · 行列式、可逆与伴随
+    "cofactor", "row-reduction", "det-geometry", "cramer", "singular", "adjugate",
+    // Day 3 · 向量空间、基、秩与线性变换
+    "vectorspace", "basis", "spaces", "change-basis",
+    "rank", "nullity", "rank-nullity", "transform",
+    // Day 4 · 特征值、重数与对角化
+    "eigen", "charpoly", "mult", "eigen-howto", "similar", "diagonalize", "complex-eigen",
+    // 正交与最小二乘、矩阵分解
+    "dot-product", "orthogonal", "projection", "orthonormal-basis", "gram-schmidt",
+    "orthogonal-complement", "four-spaces", "least-squares", "qr-decomposition", "svd",
   ];
 
   /** 路径上 id 的下一篇；路径尽头或不在路径上时返回 null。 */
