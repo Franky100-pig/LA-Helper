@@ -259,16 +259,18 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </div></details></div></section><section class="group" id="grp-Day 3 · 向量空间、基、秩与变换"><h2 class="gh"><span class="gh-dot"></span>Day 3 · 向量空间、基、秩与变换<span class="gcount">8 篇</span></h2><div class="cards"><details class="card" id="card-vectorspace" data-idx="10">
 <summary><span class="num">11</span><span class="ctitle">向量空间到底是什么</span><span class="ctag">空间</span></summary>
 <div class="cbody">
-<p class="lead">向量空间 = 一个「加法 + 数乘」都不会漏出去的集合；子空间 = 它内部同样不漏的那一块。</p>
+<p class="lead">向量空间 = 一个集合配上加法与数乘，两种运算都不漏出去，并遵守那套「理所当然」的规则；子空间 = 大空间里同样不漏的那一块。</p>
 <div class="sec-label">要点</div><ul class="pts">
-<li>加法能不能用：可交换、可结合、有零向量 0、每个向量都有相反数 −a。</li>
-<li>数乘能不能用：k(a + b) = ka + kb，并且 1a = a。</li>
-<li>两者配不配合：k(la) = (kl)a，以及分配律 (k + l)a = ka + la。</li>
-<li>(i) 零向量 0 在 H 里吗？（不在就直接出局）</li>
-<li>(ii) 取 H 里任意两个向量相加，结果还在 H 里吗？</li>
-<li>(iii) 取 H 里任意一个向量乘任意实数 k，结果还在 H 里吗？</li>
+<li><b>封闭</b>：u, v ∈ V ⇒ u+v ∈ V；k ∈ R、u ∈ V ⇒ ku ∈ V。结果跑出集合，就根本不算集合上的运算。</li>
+<li><b>加法正常</b>：可交换、可结合、有零向量 0、每个 u 都有相反数 −u。</li>
+<li><b>数乘正常</b>：1·u = u；k(lu) = (kl)u。</li>
+<li><b>两者配合</b>：k(u+v) = ku+kv；(k+l)u = ku+lu。</li>
+<li>(i) <b>含零向量</b>：0 ∈ H 吗？不在就直接淘汰。</li>
+<li>(ii) <b>对加法封闭</b>：任取 u, v ∈ H，u+v 还在 H 里吗？</li>
+<li>(iii) <b>对数乘封闭</b>：任取 u ∈ H 和实数 k，ku 还在 H 里吗？</li>
+<li><b>「W 是不是 Rⁿ 的子空间？」</b>（最常见）：Rⁿ 已经知道是向量空间，直接走上面三条。先看零向量，再试加法，再试数乘。</li>
 </ul>
-<div class="toc-mini"><span>本节结构：</span>从最熟悉的例子说起 · 那为什么还要专门起个名字？ · 八条公理其实在管三件事 · 子空间：不用重新验八条 · 一个特别会骗人的例子 · 为什么总强调「经过原点」</div>
+<div class="toc-mini"><span>本节结构：</span>先抓住一句话 · 为什么还要专门起个名字？ · 公理到底在保证什么？ · 子空间：不用重新验八条，只查三条 · 看到题怎么反应：先分清题目问的是哪一种 · 最常见的正反例 · 为什么三条检验就够？ · 几个词先分清</div>
 </div></details>
 <details class="card" id="card-basis" data-idx="11">
 <summary><span class="num">12</span><span class="ctitle">基与维数：为什么「基」这么好用</span><span class="ctag">空间</span></summary>
