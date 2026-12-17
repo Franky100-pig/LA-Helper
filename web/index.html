@@ -635,28 +635,28 @@
   <section class="controls">
     <label><span data-i18n="op.label">操作</span>
       <select id="op">
+        <option value="solve" data-i18n="op.solve">增广矩阵求解 Ax=b</option>
+        <option value="ref" data-i18n="op.ref">REF 行阶梯形</option>
+        <option value="rref" data-i18n="op.rref">RREF 最简行阶梯形</option>
         <option value="multiply" data-i18n="op.multiply">矩阵乘法 A×B</option>
         <option value="add" data-i18n="op.add">加法 A+B</option>
         <option value="sub" data-i18n="op.sub">减法 A−B</option>
-        <option value="transpose" data-i18n="op.transpose">转置 Aᵀ</option>
         <option value="scalar" data-i18n="op.scalar">标量乘 k·A（k 填在 B 左上角）</option>
+        <option value="transpose" data-i18n="op.transpose">转置 Aᵀ</option>
         <option value="inverse" data-i18n="op.inverse">方阵求逆 A⁻¹</option>
         <option value="left_inverse" data-i18n="op.left_inverse">左逆</option>
         <option value="right_inverse" data-i18n="op.right_inverse">右逆</option>
         <option value="pseudo_inverse" data-i18n="op.pseudo_inverse">伪逆 A⁺</option>
         <option value="lu" data-i18n="op.lu">LU 分解</option>
-        <option value="solve" data-i18n="op.solve">增广矩阵求解 Ax=b</option>
-        <option value="transform" data-i18n="op.transform">线性变换 T(x) = A·x（x 填在 B）</option>
-        <option value="ref" data-i18n="op.ref">REF 行阶梯形</option>
-        <option value="rref" data-i18n="op.rref">RREF 最简行阶梯形</option>
         <option value="det" data-i18n="op.det">行列式 det(A)</option>
         <option value="cofactor_matrix" data-i18n="op.cofactor_matrix">余子式矩阵 C &amp; 伴随矩阵 adj(A)</option>
         <option value="rank" data-i18n="op.rank">秩 rank(A)</option>
+        <option value="transform" data-i18n="op.transform">线性变换 T(x) = A·x（x 填在 B）</option>
         <option value="eigen" data-i18n="op.eigen">特征值 / 特征向量</option>
         <option value="charpoly" data-i18n="op.charpoly">特征多项式 p(λ) = det(A − λI)</option>
+        <option value="diagonalize" data-i18n="op.diagonalize">对角化 A=PDP⁻¹</option>
         <option value="gram_schmidt" data-i18n="op.gram_schmidt">Gram-Schmidt 正交化</option>
         <option value="qr" data-i18n="op.qr">QR 分解 A=QR</option>
-        <option value="diagonalize" data-i18n="op.diagonalize">对角化 A=PDP⁻¹</option>
       </select>
     </label>
     <!-- 行列式的算法选择：只在「行列式」时出现 -->

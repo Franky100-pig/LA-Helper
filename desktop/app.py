@@ -64,28 +64,28 @@ def save_settings(d):
 
 
 OPS = [
+    ("solve", "增广矩阵求解 Ax=b"),
+    ("ref", "REF 行阶梯形"),
+    ("rref", "RREF 最简行阶梯形"),
     ("multiply", "矩阵乘法 A×B"),
     ("add", "加法 A+B"),
     ("sub", "减法 A−B"),
-    ("transpose", "转置 Aᵀ"),
     ("scalar", "标量乘 k·A（k 填在右侧矩阵里）"),
+    ("transpose", "转置 Aᵀ"),
     ("inverse", "方阵求逆 A⁻¹"),
     ("left_inverse", "左逆"),
     ("right_inverse", "右逆"),
     ("pseudo_inverse", "伪逆 A⁺"),
     ("lu", "LU 分解"),
-    ("solve", "增广矩阵求解 Ax=b"),
-    ("ref", "REF 行阶梯形"),
-    ("rref", "RREF 最简行阶梯形"),
     ("det", "行列式 det(A)"),
     ("cofactor_matrix", "余子式矩阵 C & 伴随矩阵 adj(A)"),
     ("rank", "秩 rank(A)"),
+    ("transform", "线性变换 T(x)"),
     ("eigen", "特征值 / 特征向量"),
     ("charpoly", "特征多项式 p(λ) = det(A − λI)"),
+    ("diagonalize", "对角化 A=PDP⁻¹"),
     ("gram_schmidt", "Gram-Schmidt 正交化"),
     ("qr", "QR 分解 A=QR"),
-    ("diagonalize", "对角化 A=PDP⁻¹"),
-    ("transform", "线性变换 T(x)"),
 ]
 OPS_NEED_B = {"multiply", "add", "sub", "solve", "scalar", "transform"}
 # 行列式有两种算法：下拉框里仍是同一项「行列式 det(A)」，旁边的小下拉切换算法。
@@ -327,7 +327,7 @@ class LAApp:
         bar.pack(fill="x", padx=12, pady=(12, 6))
 
         ttk.Label(bar, text="操作").pack(side="left", padx=(0, 4))
-        self.op_var = tk.StringVar(value="multiply")
+        self.op_var = tk.StringVar(value="solve")
         op_names = [name for _, name in OPS]
         self.op_cb = ttk.Combobox(bar, textvariable=self.op_var, values=op_names,
                                   state="readonly", width=30)

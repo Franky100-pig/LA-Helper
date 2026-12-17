@@ -1326,7 +1326,7 @@ function renderStarterChips() {
 // 学生最常点的几个运算，做成一键卡片：载入该运算的内置示例并直接算出来。
 // 复用 loadExampleFor 这条现成路径，不另写输入逻辑。
 
-const QUICK_OPS = ["det", "inverse", "rref", "solve", "eigen", "charpoly", "qr", "multiply", "transform", "rank"];
+const QUICK_OPS = ["solve", "rref", "multiply", "inverse", "det", "rank", "transform", "eigen", "charpoly", "qr"];
 // 按钮文案走完整 i18n key（op.<name> 都已在字典里），不拼 "op." + op，
 // 否则静态检查会把 "op." 当成缺失键。
 const QUICK_KEY = {
