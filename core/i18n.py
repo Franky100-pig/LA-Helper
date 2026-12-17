@@ -518,6 +518,18 @@ MESSAGES = {
         "zh": "det = 0 为什么就没有逆",
         "en": "Why det = 0 means there is no inverse",
     },
+    "note.linsys": {
+        "zh": "线性方程组与高斯消元",
+        "en": "Linear systems & Gaussian elimination",
+    },
+    "note.diagonalize": {
+        "zh": "对角化：给矩阵换一套最省事的坐标",
+        "en": "Diagonalization: pick the laziest coordinate system",
+    },
+    "note.svd": {
+        "zh": "SVD：任何矩阵都是「转、拉、再转」",
+        "en": "SVD: every matrix is rotate, stretch, rotate",
+    },
     "note.rank": {
         "zh": "秩到底在说什么",
         "en": "What rank is really saying",
