@@ -34,22 +34,27 @@ function _fill(pts) {
 function _desmosGridWarp() {
   var exps = [
     _dx("a=1", { id: "a", slider: { min: -2, max: 2, step: 0.1 } }),
-    _dx("b=0.8", { id: "b", slider: { min: -2, max: 2, step: 0.1 } }),
+    _dx("b=1", { id: "b", slider: { min: -2, max: 2, step: 0.1 } }),
     _dx("c=0", { id: "c", slider: { min: -2, max: 2, step: 0.1 } }),
-    _dx("d=1", { id: "d", slider: { min: -2, max: 2, step: 0.1 } }),
-    _dx(_fill("(0,0),(a,c),(a+b,c+d),(b,d)"), { id: "sq", color: "#4ea1ff", fillOpacity: 0.14 }),
-    _dx(_seg(0, 0, 1, 0), { id: "e1", color: "#9aa4ae" }),
-    _dx(_seg(0, 0, 0, 1), { id: "e2", color: "#9aa4ae" }),
-    _dx(_seg(0, 0, "a", "c"), { id: "ae1", color: "#c74440" }),
-    _dx(_seg(0, 0, "b", "d"), { id: "ae2", color: "#388c46" })
+    _dx("d=1", { id: "d", slider: { min: -2, max: 2, step: 0.1 } })
   ];
-  for (var k = -3; k <= 3; k++) {
+  // 只画 ±1 两条参照网格线：看得出网格被拉扯，又不至于铺满整屏喧宾夺主。
+  for (var k = -1; k <= 1; k++) {
     if (k === 0) continue;
-    exps.push(_dx("(x-(" + k + "*a))*d-(y-(" + k + "*c))*b=0", { id: "gv" + k }));
-    exps.push(_dx("(x-(" + k + "*b))*c-(y-(" + k + "*d))*a=0", { id: "gh" + k }));
+    exps.push(_dx("(x-(" + k + "*a))*d-(y-(" + k + "*c))*b=0",
+      { id: "gv" + k, color: "#9aa4ae", lineOpacity: 0.3, lineWidth: 1 }));
+    exps.push(_dx("(x-(" + k + "*b))*c-(y-(" + k + "*d))*a=0",
+      { id: "gh" + k, color: "#9aa4ae", lineOpacity: 0.3, lineWidth: 1 }));
   }
+  exps.push(
+    _dx(_fill("(0,0),(a,c),(a+b,c+d),(b,d)"), { id: "sq", color: "#4ea1ff", fillOpacity: 0.16, lineWidth: 2 }),
+    _dx(_seg(0, 0, 1, 0), { id: "e1", color: "#9aa4ae", lineWidth: 2 }),
+    _dx(_seg(0, 0, 0, 1), { id: "e2", color: "#9aa4ae", lineWidth: 2 }),
+    _dx(_seg(0, 0, "a", "c"), { id: "ae1", color: "#c74440", lineWidth: 4 }),
+    _dx(_seg(0, 0, "b", "d"), { id: "ae2", color: "#388c46", lineWidth: 4 })
+  );
   return {
-    viewport: { xmin: -5, xmax: 5, ymin: -5, ymax: 5 },
+    viewport: { xmin: -2.8, xmax: 2.8, ymin: -2.8, ymax: 2.8 },
     squareUnits: true,
     options: { expressionsCollapsed: true },
     expressions: exps
@@ -61,7 +66,7 @@ function _desmosGridWarp() {
 // 灰色向量 (1,0) 的像（蓝）方向变了 —— 它就不是特征向量。
 function _desmosEigen() {
   return {
-    viewport: { xmin: -4, xmax: 4, ymin: -4, ymax: 4 },
+    viewport: { xmin: -3, xmax: 3, ymin: -3.2, ymax: 3.2 },
     squareUnits: true,
     options: { expressionsCollapsed: true },
     expressions: [
@@ -80,7 +85,7 @@ function _desmosEigen() {
 // 把 u、v 拖到共线（det=0）时，平行四边形塌成一条线 —— 这就是「线性相关、撑不满平面」。
 function _desmosSpan() {
   return {
-    viewport: { xmin: -4, xmax: 4, ymin: -4, ymax: 4 },
+    viewport: { xmin: -1, xmax: 4, ymin: -2.6, ymax: 2.6 },
     squareUnits: true,
     options: { expressionsCollapsed: true },
     expressions: [
@@ -99,18 +104,20 @@ function _desmosSpan() {
 // 灰 = 原基向量 e₁,e₂ 与向量 v；红/绿/蓝虚线 = 旋转后的像。拖 θ 看整组绕原点刚性转动。
 function _desmosRotate() {
   return {
-    viewport: { xmin: -2.5, xmax: 2.5, ymin: -2.5, ymax: 2.5 },
+    // 单位圆只需 ±1.4 的视野：原来看 ±2.5，圆和向量缩在中间一小团。
+    viewport: { xmin: -1.4, xmax: 1.4, ymin: -1.4, ymax: 1.4 },
     squareUnits: true,
     options: { expressionsCollapsed: true, degreeMode: true },
     expressions: [
       _dx("k=30", { id: "k", slider: { min: 0, max: 360, step: 5 } }),
-      _dx("x^2+y^2=1", { id: "circ", color: "#c9d1d9", lineOpacity: 0.3 }),
-      _dx(_seg(0, 0, 1, 0), { id: "e1", color: "#9aa4ae" }),
-      _dx(_seg(0, 0, 0, 1), { id: "e2", color: "#9aa4ae" }),
-      _dx(_seg(0, 0, "\\cos(k)", "\\sin(k)"), { id: "re1", color: "#c74440" }),
-      _dx(_seg(0, 0, "\\cos(k+90)", "\\sin(k+90)"), { id: "re2", color: "#388c46" }),
-      _dx(_seg(0, 0, "\\cos(45)", "\\sin(45)"), { id: "v", color: "#2d70b3" }),
-      _dx(_seg(0, 0, "\\cos(k+45)", "\\sin(k+45)"), { id: "rv", color: "#2d70b3", lineStyle: "DASHED" })
+      _dx("x^2+y^2=1", { id: "circ", color: "#c9d1d9", lineOpacity: 0.35, lineWidth: 1 }),
+      _dx(_seg(0, 0, 1, 0), { id: "e1", color: "#9aa4ae", lineWidth: 2 }),
+      _dx(_seg(0, 0, 0, 1), { id: "e2", color: "#9aa4ae", lineWidth: 2 }),
+      _dx(_seg(0, 0, "\\cos(k)", "\\sin(k)"), { id: "re1", color: "#c74440", lineWidth: 3 }),
+      _dx(_seg(0, 0, "\\cos(k+90)", "\\sin(k+90)"), { id: "re2", color: "#388c46", lineWidth: 3 }),
+      _dx(_seg(0, 0, "\\cos(45)", "\\sin(45)"), { id: "v", color: "#2d70b3", lineWidth: 3 }),
+      _dx(_seg(0, 0, "\\cos(k+45)", "\\sin(k+45)"), { id: "rv", color: "#2d70b3", lineStyle: "DASHED", lineWidth: 4 }),
+      _dx("(\\cos(k+45),\\sin(k+45))", { id: "rvp", color: "#2d70b3", pointSize: 9 })
     ]
   };
 }
@@ -120,7 +127,7 @@ function _desmosRotate() {
 // 平行四边形塌成一条线段（面积 0）——降维、信息丢、不可逆。
 function _desmosCollapse() {
   return {
-    viewport: { xmin: -1.6, xmax: 3.2, ymin: -2.2, ymax: 2.2 },
+    viewport: { xmin: -1.2, xmax: 2.8, ymin: -1.7, ymax: 1.7 },
     squareUnits: true,
     options: { expressionsCollapsed: true },
     expressions: [
@@ -136,7 +143,7 @@ function _desmosCollapse() {
 // 粗蓝段是单位正方形的像；红线 = Nul(A)（y=−x 上的向量被压成 0）。
 function _desmosSubspaces() {
   return {
-    viewport: { xmin: -3, xmax: 3, ymin: -3, ymax: 3 },
+    viewport: { xmin: -2.2, xmax: 2.2, ymin: -2.2, ymax: 2.2 },
     squareUnits: true,
     options: { expressionsCollapsed: true },
     expressions: [
@@ -154,16 +161,22 @@ function _desmosSubspaces() {
 // —— 在特征基下 A 就是 diag(5,2)，这正是 A ~ diag(5,2)。
 function _desmosSimilar() {
   return {
-    viewport: { xmin: -2, xmax: 6.5, ymin: -5.5, ymax: 6.5 },
+    viewport: { xmin: -1, xmax: 5, ymin: -4.2, ymax: 5.2 },
+    squareUnits: true,
     options: { expressionsCollapsed: true },
     expressions: [
-      _dx("t=1", { id: "t", slider: { min: 0.2, max: 1.2, step: 0.1 } }),
-      _dx("y=x", { id: "l1", color: "#9aa4ae", lineOpacity: 0.35 }),
-      _dx("y=-2x", { id: "l2", color: "#9aa4ae", lineOpacity: 0.35 }),
-      _dx(_seg(0, 0, "5t", "5t"), { id: "i1", color: "#c74440", lineStyle: "DASHED", lineWidth: 4 }),
-      _dx(_seg(0, 0, "2t", "-4t"), { id: "i2", color: "#388c46", lineStyle: "DASHED", lineWidth: 4 }),
-      _dx(_seg(0, 0, "t", "t"), { id: "v1", color: "#c74440", lineWidth: 4 }),
-      _dx(_seg(0, 0, "t", "-2t"), { id: "v2", color: "#388c46", lineWidth: 4 })
+      _dx("t=1", { id: "t", slider: { min: 0.2, max: 1.0, step: 0.1 } }),
+      _dx("y=x", { id: "l1", color: "#9aa4ae", lineOpacity: 0.25 }),
+      _dx("y=-2x", { id: "l2", color: "#9aa4ae", lineOpacity: 0.25 }),
+      // 像画成粗虚线、x 画成灰色细实线：两者本来落在同一条特征线上，同色会互相盖住。
+      _dx(_seg(0, 0, "5t", "5t"), { id: "i1", color: "#c74440", lineStyle: "DASHED", lineWidth: 5 }),
+      _dx(_seg(0, 0, "2t", "-4t"), { id: "i2", color: "#388c46", lineStyle: "DASHED", lineWidth: 5 }),
+      _dx("(5t,5t)", { id: "i1p", color: "#c74440", pointSize: 9 }),
+      _dx("(2t,-4t)", { id: "i2p", color: "#388c46", pointSize: 9 }),
+      _dx(_seg(0, 0, "t", "t"), { id: "v1", color: "#5b6b7b", lineWidth: 3 }),
+      _dx(_seg(0, 0, "t", "-2t"), { id: "v2", color: "#5b6b7b", lineWidth: 3 }),
+      _dx("(t,t)", { id: "v1p", color: "#5b6b7b", pointSize: 8 }),
+      _dx("(t,-2t)", { id: "v2p", color: "#5b6b7b", pointSize: 8 })
     ]
   };
 }
@@ -200,14 +213,17 @@ function _desmosMatrixPower() {
       _dx("k=2", { id: "k", slider: { min: 0, max: 2, step: 1 } }),
       _dx("y=x", { id: "l2", color: "#9aa4ae", lineOpacity: 0.12 }),
       _dx(_fill("(0,0),(1,0),(2,1),(1,1)"), { id: "sq", color: "#4ea1ff", fillOpacity: 0.1 }),
+      // 先画像（粗虚线 + 空心端点），再把原来的分量实线盖在上面，避免同色实线被虚线吃掉。
+      _dx(_seg(0, 0, "2^k", "2^k"), { id: "v2k", color: "#388c46", lineWidth: 5, lineStyle: "DASHED" }),
+      _dx(_seg(0, 0, "1+2^k", "2^k"), { id: "uk", color: "#2d70b3", lineWidth: 5, lineStyle: "DASHED" }),
+      _dx("(2^k,2^k)", { id: "p2k", color: "#388c46", pointSize: 9, pointStyle: "OPEN" }),
+      _dx("(1+2^k,2^k)", { id: "puk", color: "#2d70b3", pointSize: 9, pointStyle: "OPEN" }),
       _dx(_seg(0, 0, 1, 0), { id: "v1", color: "#c74440", lineWidth: 3 }),
       _dx(_seg(0, 0, 1, 1), { id: "v2", color: "#388c46", lineWidth: 3 }),
       _dx(_seg(0, 0, 2, 1), { id: "u", color: "#2d70b3", lineWidth: 3 }),
       _dx("(1,0)", { id: "p1", color: "#c74440", pointSize: 9 }),
       _dx("(1,1)", { id: "p2", color: "#388c46", pointSize: 9 }),
-      _dx("(2,1)", { id: "pu", color: "#2d70b3", pointSize: 9 }),
-      _dx(_seg(0, 0, "2^k", "2^k"), { id: "v2k", color: "#388c46", lineWidth: 5, lineStyle: "DASHED" }),
-      _dx(_seg(0, 0, "1+2^k", "2^k"), { id: "uk", color: "#2d70b3", lineWidth: 5, lineStyle: "DASHED" })
+      _dx("(2,1)", { id: "pu", color: "#2d70b3", pointSize: 9 })
     ]
   };
 }
@@ -248,8 +264,8 @@ function _desmosDotProduct() {
     squareUnits: true,
     options: { expressionsCollapsed: true },
     expressions: [
-      _dx("p=3", { id: "p", slider: { min: -2, max: 4, step: 0.1 } }),
-      _dx("q=1", { id: "q", slider: { min: -2, max: 4, step: 0.1 } }),
+      _dx("p=0", { id: "p", slider: { min: -2, max: 4, step: 0.1 } }),
+      _dx("q=3", { id: "q", slider: { min: -2, max: 4, step: 0.1 } }),
       _dx("c=(2p+q)/5"),
       _dx("y=0.5x", { id: "guide", color: "#9aa4ae", lineOpacity: 0.12 }),
       _dx(_seg(0, 0, 2, 1), { id: "u", color: "#c74440", lineWidth: 4 }),
@@ -268,7 +284,7 @@ function _desmosDotProduct() {
 // 拖 m 改变直线斜率：投影点沿 L 滑动，误差方向始终和 L 成直角。
 function _desmosProjection() {
   return {
-    viewport: { xmin: -2, xmax: 5, ymin: -3, ymax: 4 },
+    viewport: { xmin: -1, xmax: 4, ymin: -2.2, ymax: 3.2 },
     squareUnits: true,
     options: { expressionsCollapsed: true },
     expressions: [
@@ -320,12 +336,12 @@ function _desmosComplexEigen() {
   return {
     // 以前在这里写死 x 范围 6、y 范围 3.4 来凑 1.76:1；窄屏会重新拉歪。
     // 现在只给高度，desmos.js 按当前容器比例算宽度（704×400 时得到 x≈[-3,3]）。
-    viewport: { xmin: -3, xmax: 3, ymin: -1.7, ymax: 1.7 },
+    viewport: { xmin: -2.5, xmax: 2.5, ymin: -2.5, ymax: 2.5 },
     squareUnits: true,
     options: { expressionsCollapsed: true },
     expressions: [
-      _dx("a=0.8", { id: "a", slider: { min: -1.5, max: 1.5, step: 0.05 } }),
-      _dx("b=0.6", { id: "b", slider: { min: -1.5, max: 1.5, step: 0.05 } }),
+      _dx("a=0.8", { id: "a", slider: { min: -1.2, max: 1.2, step: 0.05 } }),
+      _dx("b=0.6", { id: "b", slider: { min: -1.2, max: 1.2, step: 0.05 } }),
       // 别用 r 当变量名：Desmos 把 "r=..." 当成极坐标方程，会额外画一个圆。
       _dx("k=\\sqrt{a^2+b^2}"),
       // 变量名只能是单个字母：写成 x1 / y1 会被 Desmos 当成「多个变量」直接报错。
@@ -1055,7 +1071,7 @@ window.LA_NOTES = {
         "拿上一篇的 A = [[4,1],[2,3]]：它的特征值是 5 和 2，对应的特征向量是 (1,1) 和 (1,−2)。把这两个特征向量<b>竖着排成 P</b>：",
         { formula: "P = [[1, 1], [1, −2]]　→　P⁻¹·A·P = [[5, 0], [0, 2]] = D" },
         "也就是说 <b>A ~ D = diag(5, 2)</b>。这不是巧合：用特征向量当基时，矩阵在每条特征方向上都只做缩放，非对角元全部消失。这就是<b>对角化</b>的本质 —— 找一个基，让同一个变换看起来最简单。",
-        { desmos: _desmosSimilar(), caption: "矩阵 A = [[4,1],[2,3]] 的两条特征方向：红线 y=x（特征值 5）、绿线 y=−2x（特征值 2）。拖动 t：实线是向量 x，虚线是它的像 A·x —— 像始终留在同一条特征线上，只是长度分别变成 5 倍和 2 倍。也就是说，在这组特征基下 A 只是 diag(5,2)，这正是 A ~ diag(5,2)。" },
+        { desmos: _desmosSimilar(), caption: "矩阵 A = [[4,1],[2,3]] 的两条特征方向：红线 y=x（特征值 5）、绿线 y=−2x（特征值 2）。拖动 t：灰色实线是向量 x，红/绿粗虚线（带终点圆点）是它的像 A·x —— 像始终留在同一条特征线上，只是长度分别变成 5 倍和 2 倍。也就是说，在这组特征基下 A 只是 diag(5,2)，这正是 A ~ diag(5,2)。" },
         { h: "反过来不成立：特征值相同 ≠ 相似" },
         "特征多项式相同只是相似的<b>必要条件</b>，不是充分条件。看这个反例：",
         { formula: "I = [[1,0],[0,1]]　与　J = [[1,1],[0,1]]　都有特征多项式 (λ−1)²，特征值都是 1（二重）" },
@@ -1111,7 +1127,7 @@ window.LA_NOTES = {
         "A² = (PDP⁻¹)(PDP⁻¹) = P·D·(P⁻¹P)·D·P⁻¹ = PD²P⁻¹，中间的 P⁻¹P = I 直接抵消。一直乘下去：",
         { formula: "Aᵏ = P·Dᵏ·P⁻¹　·　Dᵏ = diag(λ₁ᵏ, …, λₙᵏ)" },
         "也就是说 A 的一百次方，只要把每个特征值各自取一百次方 —— k 次矩阵乘法变成一个数的乘方。",
-        { desmos: _desmosMatrixPower(), caption: "A = [[1,1],[0,2]] 的两条特征方向是 x 轴（λ=1）与淡灰线 y=x（λ=2）。把 u=(2,1) 拆成红 (1,0) + 绿 (1,1)：小圆点是原向量的终点，粗虚线是 Aᵏ 作用后的像。拖整数 k：绿色分量按 2ᵏ 变长、红色分量 1ᵏ 原地不动，蓝色向量 u 的像 Aᵏu 随之偏转。这正是「换到特征基 → 各方向各自取幂 → 换回来」。" },
+        { desmos: _desmosMatrixPower(), caption: "A = [[1,1],[0,2]] 的两条特征方向是 x 轴（λ=1）与淡灰线 y=x（λ=2）。把 u=(2,1) 拆成红 (1,0) + 绿 (1,1)：实线和小圆点是原来的分量与终点，粗虚线（空心端）是 Aᵏ 之后各自伸到的位置。拖整数 k：绿色分量按 2ᵏ 变长、红色分量 1ᵏ 原地不动，蓝色向量 u 的像 Aᵏu 随之偏转。这正是「换到特征基 → 各方向各自取幂 → 换回来」。" },
         { h: "五步法：照着做就行" },
         { ul: [
           "① 解 det(A − λI) = 0，拿到所有特征值（见上一篇）；",
@@ -1238,7 +1254,7 @@ window.LA_NOTES = {
         "想把 v 投到 u 的方向上，先问「v 在 u 方向上有多长」：答案是 (u·v)/‖u‖。再乘上单位方向 u/‖u‖，就得到投影向量。",
         { formula: "proj_u v = ((u · v) / (u · u)) · u" },
         "分母写成 u·u 而不是 ‖u‖，是因为 ‖u‖² = u·u —— 两个 ‖u‖ 约掉了，公式里不必开方，也不用先算长度。",
-        { desmos: _desmosDotProduct(), caption: "固定 u=(2,1)（红），拖动滑块 p、q 摆出 v=(p,q)（蓝），绿色向量就是 v 在 u 方向上的投影 c·u，其中 c=(u·v)/(u·u)=(2p+q)/5；灰色虚线是垂直误差。把 v 拖到 (1,−2)：此时 2p+q=0，点积为 0，绿色投影缩成一个点。继续拖到反向，投影会翻到 u 的背后 —— 这就是点积正负号的几何含义。" },
+        { desmos: _desmosDotProduct(), caption: "固定 u=(2,1)（红），拖动滑块 p、q 摆出 v=(p,q)（蓝；默认 v=(0,3)，误差段最清楚），绿色向量就是 v 在 u 方向上的投影 c·u，其中 c=(u·v)/(u·u)=(2p+q)/5；灰色虚线是垂直误差。把 v 拖到 (1,−2)：此时 2p+q=0，点积为 0，绿色投影缩成一个点。继续拖到反向，投影会翻到 u 的背后 —— 这就是点积正负号的几何含义。" },
         { h: "矩阵乘法里全是点积" },
         "(A·B)(i,j) = A 的第 i 行 · B 的第 j 列。所以「行乘列再相加」不是怪规矩，它就是在问这一行与这一列有多同向。矩阵乘法、投影、最小二乘，用的是同一个点积。",
         { h: "那叉积呢" },
@@ -2765,7 +2781,7 @@ window.LA_NOTES = {
         "Take A = [[4,1],[2,3]] from the previous note: its eigenvalues are 5 and 2, with eigenvectors (1,1) and (1,−2). Put those eigenvectors <b>as the columns of P</b>:",
         { formula: "P = [[1, 1], [1, −2]]　→　P⁻¹·A·P = [[5, 0], [0, 2]] = D" },
         "So <b>A ~ D = diag(5, 2)</b>. This is no accident: using eigenvectors as a basis, the map only scales along each eigen-direction and every off-diagonal entry vanishes. That is the essence of <b>diagonalization</b> — choosing a basis in which the same transformation looks as simple as possible.",
-        { desmos: _desmosSimilar(), caption: "The two eigen-directions of A = [[4,1],[2,3]]: the red line y=x (eigenvalue 5) and the green line y=−2x (eigenvalue 2). Drag t: the solid segment is a vector x, the dashed segment is its image A·x — the image stays on the same eigen-line, simply 5× and 2× longer. In this eigenbasis A is just diag(5,2), which is exactly A ~ diag(5,2)." },
+        { desmos: _desmosSimilar(), caption: "The two eigen-directions of A = [[4,1],[2,3]]: the red line y=x (eigenvalue 5) and the green line y=−2x (eigenvalue 2). Drag t: the grey solid segment is a vector x, and the thick red/green dashed line (with an endpoint dot) is its image A·x — the image stays on the same eigen-line, simply 5× and 2× longer. In this eigenbasis A is just diag(5,2), which is exactly A ~ diag(5,2)." },
         { h: "The converse fails: same eigenvalues ≠ similar" },
         "An identical characteristic polynomial is only a <b>necessary</b> condition, not a sufficient one. Here is the counterexample:",
         { formula: "I = [[1,0],[0,1]]　and　J = [[1,1],[0,1]]　both have characteristic polynomial (λ−1)², so both have eigenvalue 1 (double)" },
@@ -2821,7 +2837,7 @@ window.LA_NOTES = {
         "A² = (PDP⁻¹)(PDP⁻¹) = P·D·(P⁻¹P)·D·P⁻¹ = PD²P⁻¹, because P⁻¹P = I cancels in the middle. Keep going:",
         { formula: "Aᵏ = P·Dᵏ·P⁻¹　·　Dᵏ = diag(λ₁ᵏ, …, λₙᵏ)" },
         "So the hundredth power of A only needs each eigenvalue raised to the hundredth power — k matrix multiplications become one ordinary exponentiation per eigenvalue.",
-        { desmos: _desmosMatrixPower(), caption: "For A = [[1,1],[0,2]] the two eigendirections are the x-axis (λ=1) and the faint grey line y=x (λ=2). Split u=(2,1) into red (1,0) + green (1,1): the small dots mark the original endpoints, and the thick dashed lines are the images after Aᵏ. Drag the integer k — the green component grows by 2ᵏ, the red one stays put at 1ᵏ, and the image of the blue vector u swings around accordingly. That is exactly \"change to the eigenbasis → raise each direction separately → change back\"." },
+        { desmos: _desmosMatrixPower(), caption: "For A = [[1,1],[0,2]] the two eigendirections are the x-axis (λ=1) and the faint grey line y=x (λ=2). Split u=(2,1) into red (1,0) + green (1,1): the solid segments and filled dots are the original components, and the thick dashed lines with open endpoints are where they stretch after Aᵏ. Drag the integer k — the green component grows by 2ᵏ, the red one stays put at 1ᵏ, and the image of the blue vector u swings around accordingly. That is exactly \"change to the eigenbasis → raise each direction separately → change back\"." },
         { h: "Five steps, just follow them" },
         { ul: [
           "① Solve det(A − λI) = 0 for all eigenvalues (see the previous note).",
@@ -2948,7 +2964,7 @@ window.LA_NOTES = {
         "To drop v onto the direction of u, first ask how much of v runs along u: that's (u·v)/‖u‖. Multiply by the unit direction u/‖u‖ and you have the projected vector.",
         { formula: "proj_u v = ((u · v) / (u · u)) · u" },
         "The denominator is u·u, not ‖u‖: since ‖u‖² = u·u, the two ‖u‖ factors cancel, so there's no square root and no need to compute a length first.",
-        { desmos: _desmosDotProduct(), caption: "u=(2,1) is fixed (red); drag the sliders p and q to place v=(p,q) (blue). The green vector is v's projection onto u, c·u with c=(u·v)/(u·u)=(2p+q)/5; the dashed grey segment is the perpendicular error. Drag v to (1,−2): now 2p+q=0, the dot product is zero, and the green projection collapses to a point. Keep going past perpendicular and the projection flips behind u — that's exactly what a negative dot product looks like." },
+        { desmos: _desmosDotProduct(), caption: "u=(2,1) is fixed (red); drag the sliders p and q to place v=(p,q) (blue; it starts at v=(0,3) so the error segment is clearly visible). The green vector is v's projection onto u, c·u with c=(u·v)/(u·u)=(2p+q)/5; the dashed grey segment is the perpendicular error. Drag v to (1,−2): now 2p+q=0, the dot product is zero, and the green projection collapses to a point. Keep going past perpendicular and the projection flips behind u — that's exactly what a negative dot product looks like." },
         { h: "Matrix multiplication is nothing but dot products" },
         "(A·B)(i,j) = row i of A dotted with column j of B. So 'multiply a row by a column and add' isn't an arbitrary rule: it asks how aligned that row and that column are. Matrix products, projections and least squares all lean on the same dot product.",
         { h: "What about the cross product?" },
