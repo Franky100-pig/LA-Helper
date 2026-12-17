@@ -123,8 +123,16 @@ def compute(op, A_data, B_data=None, show_steps=True, allow_symbols=False):
             R, steps = inv_mod.pseudo_inverse(A, record_steps=show_steps)
             return {"ok": True, "type": "matrix", "data": _mat(R), "steps": steps}
         elif op == "lu":
-            P, L, U, swaps, steps = lu_mod.lu_decomposition(
-                A, pivot=True, record_steps=show_steps)
+            P_in = None
+            if B_data is not None:
+                P_in, err = _parse("P", B_data, allow_symbols)
+                if err:
+                    return {"ok": False, "error": err}
+            try:
+                P, L, U, swaps, steps = lu_mod.lu_decomposition(
+                    A, pivot=False, record_steps=show_steps, P_in=P_in)
+            except lu_mod.LuError as e:
+                return {"ok": False, "error": str(e)}
             return {"ok": True, "type": "lu",
                     "P": _mat(P), "L": _mat(L), "U": _mat(U), "steps": steps}
         elif op == "solve":

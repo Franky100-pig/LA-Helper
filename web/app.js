@@ -39,6 +39,8 @@ const opSelect = el("op");
 const leftSel = el("leftSel");
 const rightSel = el("rightSel");
 const rightWrap = el("rightWrap");
+const luPivotWrap = el("luPivotWrap");
+const luPivot = el("luPivot");
 const detMethodWrap = el("detMethodWrap");
 const detMethod = el("detMethod");
 const showSteps = el("showSteps");
@@ -581,7 +583,11 @@ function refreshOperandOptions() {
   }
   leftSel.value = names.indexOf(prevL) >= 0 ? prevL : names[0];
   rightSel.value = names.indexOf(prevR) >= 0 ? prevR : (names[1] || names[0]);
-  rightWrap.style.display = OPS_NEED_B.has(opSelect.value) ? "" : "none";
+  const isLu = opSelect.value === "lu";
+  if (!isLu && luPivot) luPivot.checked = false;   // 离开 LU 就回到默认不换行
+  if (luPivotWrap) luPivotWrap.style.display = isLu ? "" : "none";
+  rightWrap.style.display =
+    (OPS_NEED_B.has(opSelect.value) || (isLu && luPivot && luPivot.checked)) ? "" : "none";
   if (detMethodWrap) {
     detMethodWrap.style.display = opSelect.value === "det" ? "" : "none";
   }
@@ -1053,7 +1059,9 @@ async function compute() {
     ? (DET_METHOD_OP[(detMethod && detMethod.value) || "row_reduction"] || "det")
     : rawOp;
   const payload = { op: op, A: dataOf(leftSel.value), showSteps: showSteps.checked };
-  if (OPS_NEED_B.has(rawOp)) payload.B = dataOf(rightSel.value);
+  if (OPS_NEED_B.has(rawOp) || (rawOp === "lu" && luPivot && luPivot.checked)) {
+    payload.B = dataOf(rightSel.value);
+  }
   lastRawOp = rawOp;
   const res = await request(payload);
   if (res) await renderResult(res);
@@ -1132,6 +1140,7 @@ function snapshotProgress() {
     left: leftSel.value,
     right: rightSel.value,
     detMethod: detMethod ? detMethod.value : null,
+    luPivot: !!(luPivot && luPivot.checked),
     showSteps: showSteps.checked,
     showDecimals: showDecimals.checked,
     expr: exprIn.value,
@@ -1185,6 +1194,7 @@ function restoreProgress() {
   if (showSteps) showSteps.checked = data.showSteps !== false;
   if (showDecimals) showDecimals.checked = !!data.showDecimals;
   if (detMethod && data.detMethod) detMethod.value = data.detMethod;
+  if (luPivot) luPivot.checked = !!data.luPivot;
   exprIn.value = typeof data.expr === "string" ? data.expr : "";
   // 操作数要等 lib 换完、选项重建之后再定
   restoreOperands(data, names);
@@ -1247,6 +1257,8 @@ function applyExample(ex, opts) {
     opSelect.value = opts.op;
   }
   if (opts.detMethod && detMethod) detMethod.value = opts.detMethod;
+  // LU 示例默认不带行变换；深链里若显式给了 B（P）才自动勾选。
+  if (luPivot) luPivot.checked = !!(opts.op === "lu" && ex.B);
   refreshAll();
   if (ex.left) leftSel.value = ex.left;
   if (ex.right) rightSel.value = ex.right;
@@ -1461,6 +1473,9 @@ if (showDecimals) {
 
 // 任何会改变工作区的操作都顺手存一下（400ms 防抖在 scheduleSave 里）
 opSelect.addEventListener("change", scheduleSave);
+if (luPivot) {
+  luPivot.addEventListener("change", () => { refreshOperandOptions(); scheduleSave(); });
+}
 leftSel.addEventListener("change", scheduleSave);
 rightSel.addEventListener("change", scheduleSave);
 if (detMethod) detMethod.addEventListener("change", scheduleSave);

@@ -72,6 +72,7 @@ window.LA_I18N = (function () {
       "operand.right": "右操作数",
       "opt.showSteps": "显示步骤",
       "opt.showDecimals": "小数显示",
+      "opt.luPivot": "用置换矩阵 P 做行变换（P 填在右操作数）",
       "btn.compute": "计算",
 
       // ---- 表达式 ----
@@ -98,7 +99,7 @@ window.LA_I18N = (function () {
         ["ref(A)", "行阶梯形", "REF 行阶梯形"],
         ["T(A)　transpose(A)", "转置", "转置"],
         ["pinv(A)", "伪逆", "伪逆"],
-        ["lu(A)", "LU 分解", "LU 分解"],
+        ["lu(A)　lu(A, P)", "LU 分解（默认不换行；给出 P 时算 PA=LU）", "LU 分解（不勾选＝不换行；勾选行变换后在右操作数填 P）"],
         ["solve(A, b)", "解 Ax = b", "增广矩阵求解"],
         ["eigen(A)", "特征值 / 特征向量", "特征值 / 特征向量"],
       ],
@@ -204,7 +205,7 @@ window.LA_I18N = (function () {
       "step.prev": "上一步",
       "step.first": "回到第一步",
       "step.showAll": "显示全部步骤",
-      "result.lu": "LU 分解 &nbsp; P·A = L·U",
+      "result.lu": "LU 分解 &nbsp; P·A = L·U（默认 P = I，不做行变换）",
       "result.luP": "P（置换）",
       "result.luL": "L（单位下三角）",
       "result.luU": "U（上三角）",
@@ -401,6 +402,7 @@ window.LA_I18N = (function () {
       "operand.right": "Right operand",
       "opt.showSteps": "Show steps",
       "opt.showDecimals": "Show decimals",
+      "opt.luPivot": "Use a permutation matrix P for row swaps (enter P as the right operand)",
       "btn.compute": "Compute",
 
       // ---- expression ----
@@ -427,7 +429,7 @@ window.LA_I18N = (function () {
         ["ref(A)", "Row echelon form", "REF (row echelon form)"],
         ["T(A)　transpose(A)", "Transpose", "Transpose"],
         ["pinv(A)", "Pseudo-inverse", "Pseudo-inverse"],
-        ["lu(A)", "LU decomposition", "LU decomposition"],
+        ["lu(A)　lu(A, P)", "LU decomposition (no swaps by default; with P it computes PA=LU)", "LU decomposition (ticked row-swap option = enter P as right operand)"],
         ["solve(A, b)", "Solve Ax = b", "Solve Ax=b (augmented)"],
         ["eigen(A)", "Eigenvalues / eigenvectors", "Eigenvalues / eigenvectors"],
       ],
@@ -533,7 +535,7 @@ window.LA_I18N = (function () {
       "step.prev": "Previous step",
       "step.first": "Back to first step",
       "step.showAll": "Show all steps",
-      "result.lu": "LU decomposition &nbsp; P·A = L·U",
+      "result.lu": "LU decomposition &nbsp; P·A = L·U (default P = I, no row swaps)",
       "result.luP": "P (permutation)",
       "result.luL": "L (unit lower triangular)",
       "result.luU": "U (upper triangular)",

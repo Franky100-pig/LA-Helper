@@ -69,7 +69,8 @@ EXAMPLES = {
     "pseudo_inverse": {
         "A": [["1", "2"], ["2", "4"]],
     },
-    # Pivoting is visible here: the first column prefers 4 over 1.
+    # Default LU does no row swaps; the first pivot 1 is already nonzero.
+    # Tick the P option and enter a permutation matrix to demo PA=LU.
     "lu": {
         "A": [["1", "2"], ["4", "3"]],
     },
@@ -162,7 +163,7 @@ ARTICLES = {
     "left_inverse": ("rank", "note.rank"),
     "right_inverse": ("rank", "note.rank"),
     "pseudo_inverse": ("svd", "note.svd"),
-    "lu": ("row-reduction", "note.row_reduction"),
+    "lu": ("lu", "note.lu"),
     "solve": ("linsys", "note.linsys"),
     "ref": ("linsys", "note.linsys"),
     "rref": ("linsys", "note.linsys"),

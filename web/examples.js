@@ -58,7 +58,7 @@
     pseudo_inverse: {
       A: [["1", "2"], ["2", "4"]],
     },
-    // LU：行化简比按顺序消元更好（第一行主元 1 < 第二行 4），能看出选主元发生了。
+    // LU 默认不做行变换：首行主元 1 非零，可直接 A = LU；勾选 P 选项才演示 PA = LU。
     lu: {
       A: [["1", "2"], ["4", "3"]],
     },
@@ -150,7 +150,7 @@
     left_inverse: { id: "rank", title: { zh: "秩到底在说什么", en: "What rank is really saying" } },
     right_inverse: { id: "rank", title: { zh: "秩到底在说什么", en: "What rank is really saying" } },
     pseudo_inverse: { id: "svd", title: { zh: "SVD：任何矩阵都是「转、拉、再转」", en: "SVD: every matrix is rotate, stretch, rotate" } },
-    lu: { id: "row-reduction", title: { zh: "为什么行列式能用行变换来算", en: "Why row operations can compute a determinant" } },
+    lu: { id: "lu", title: { zh: "LU 分解：把消元过程存成一个下三角乘一个上三角", en: "LU decomposition: saving elimination as one lower times one upper triangular matrix" } },
     solve: { id: "linsys", title: { zh: "线性方程组与高斯消元", en: "Linear systems & Gaussian elimination" } },
     ref: { id: "linsys", title: { zh: "线性方程组与高斯消元", en: "Linear systems & Gaussian elimination" } },
     rref: { id: "linsys", title: { zh: "线性方程组与高斯消元", en: "Linear systems & Gaussian elimination" } },

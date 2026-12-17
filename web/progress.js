@@ -92,7 +92,7 @@
     // Day 1 · 线性方程组与矩阵运算
     "linsys", "lindep", "matmul",
     // Day 2 · 行列式、可逆与伴随
-    "cofactor", "row-reduction", "det-geometry", "cramer", "singular", "adjugate",
+    "cofactor", "row-reduction", "lu", "det-geometry", "cramer", "singular", "adjugate",
     // Day 3 · 向量空间、基、秩与线性变换
     "vectorspace", "basis", "spaces", "change-basis",
     "rank", "nullity", "rank-nullity", "transform",

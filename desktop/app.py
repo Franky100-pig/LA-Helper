@@ -359,6 +359,12 @@ class LAApp:
         ttk.Checkbutton(bar, text="显示步骤", variable=self.steps_var).pack(side="left", padx=6)
         self.dec_var = tk.BooleanVar(value=False)
         ttk.Checkbutton(bar, text="小数显示", variable=self.dec_var).pack(side="left", padx=6)
+        # LU 默认不做行变换；勾选后把右操作数当作置换矩阵 P，计算 PA=LU。
+        self.lu_pivot_var = tk.BooleanVar(value=False)
+        self.lu_pivot_cb = ttk.Checkbutton(
+            bar, text="用P换行（右选P）", variable=self.lu_pivot_var,
+            command=self.refresh_operand_options, state="disabled")
+        self.lu_pivot_cb.pack(side="left", padx=6)
 
         ttk.Button(bar, text="载入示例", command=self.load_example).pack(side="right", padx=(8, 0))
         ttk.Button(bar, text="设置", command=self.open_settings).pack(side="right", padx=(8, 0))
@@ -392,7 +398,18 @@ class LAApp:
             self.left_var.set(names[0] if names else "")
         if self.right_var.get() not in names:
             self.right_var.set(names[1] if len(names) > 1 else (names[0] if names else ""))
-        if self._op_key() in OPS_NEED_B:
+        is_lu = self._op_key() == "lu"
+        lu_cb = getattr(self, "lu_pivot_cb", None)
+        lu_var = getattr(self, "lu_pivot_var", None)
+        if is_lu:
+            if lu_cb is not None:
+                lu_cb.configure(state="normal")
+        else:
+            if lu_var is not None:
+                lu_var.set(False)
+            if lu_cb is not None:
+                lu_cb.configure(state="disabled")
+        if self._op_key() in OPS_NEED_B or (is_lu and lu_var is not None and lu_var.get()):
             self.right_cb.pack(side="left", padx=(0, 10))
             self.right_cb.lift(self.left_cb)
         else:
@@ -1169,6 +1186,8 @@ class LAApp:
                 "det_cofactor" if ex["detMethod"] == "cofactor" else "det")
             if label:
                 self.det_method_var.set(label)
+        if hasattr(self, "lu_pivot_var"):
+            self.lu_pivot_var.set(bool(ex.get("op") == "lu" and ex.get("B")))
         self.refresh_all()
         if ex.get("left"):
             self.left_var.set(ex["left"])
@@ -1195,6 +1214,7 @@ class LAApp:
                 "left": self.left_var.get(),
                 "right": self.right_var.get(),
                 "detMethod": self.det_method_var.get(),
+                "luPivot": bool(getattr(self, "lu_pivot_var", None) and self.lu_pivot_var.get()),
                 "showSteps": self.steps_var.get(),
                 "showDecimals": self.dec_var.get(),
                 "expr": self.expr_var.get(),
@@ -1249,6 +1269,8 @@ class LAApp:
             self.steps_var.set(p["showSteps"])
         if isinstance(p.get("showDecimals"), bool):
             self.dec_var.set(p["showDecimals"])
+        if isinstance(p.get("luPivot"), bool) and hasattr(self, "lu_pivot_var"):
+            self.lu_pivot_var.set(p["luPivot"])
         if isinstance(p.get("expr"), str):
             self.expr_var.set(p["expr"])
         self.refresh_all()
@@ -1274,7 +1296,8 @@ class LAApp:
         show_steps = self.steps_var.get()
         payload = {"op": op, "A": self.model.data_of(self.left_var.get()),
                    "showSteps": show_steps}
-        if raw_op in OPS_NEED_B:
+        lu_var = getattr(self, "lu_pivot_var", None)
+        if raw_op in OPS_NEED_B or (raw_op == "lu" and lu_var is not None and lu_var.get()):
             payload["B"] = self.model.data_of(self.right_var.get())
         try:
             res = engine.dispatch(payload)

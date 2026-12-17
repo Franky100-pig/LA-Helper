@@ -659,6 +659,8 @@
         <option value="qr" data-i18n="op.qr">QR 分解 A=QR</option>
       </select>
     </label>
+    <!-- LU 行变换选项：默认不换行（A=LU）；勾选后在右操作数填用户自己的置换矩阵 P（PA=LU） -->
+    <label id="luPivotWrap" style="display:none"><input type="checkbox" id="luPivot"> <span data-i18n="opt.luPivot">用置换矩阵 P 做行变换（P 填在右操作数）</span></label>
     <!-- 行列式的算法选择：只在「行列式」时出现 -->
     <label id="detMethodWrap" style="display:none"><span data-i18n="detMethod.label">det 算法</span>
       <select id="detMethod">

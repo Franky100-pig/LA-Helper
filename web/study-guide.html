@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>线性代数 Study Guide · 43 篇讲义速查</title>
+<title>线性代数 Study Guide · 44 篇讲义速查</title>
 <script>
   window.MathJax = {
     tex: { inlineMath: [['\\(', '\\)'], ['$', '$']],
@@ -88,15 +88,14 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 <body>
 <header><div class="hrow">
   <h1>线性代数 Study Guide</h1>
-  <span class="sub">43 篇讲义 · 离线可用</span>
+  <span class="sub">44 篇讲义 · 离线可用</span>
   <span class="spacer"></span>
-  <a href="notes.html#study-guide" style="color:var(--accent);font-size:13px;white-space:nowrap">← 返回讲义</a>
   <input id="q" type="search" placeholder="搜索知识点 / 公式 / 关键词…" autocomplete="off">
   <button class="tbtn" id="expandAll">全部展开</button>
   <button class="tbtn" id="theme">浅色</button>
 </div></header>
 <div class="wrap">
-  <nav id="nav"><a href="#grp-Day 1 · 线性方程组与矩阵运算">Day 1 · 线性方程组与矩阵运算<span>3</span></a><a href="#grp-Day 2 · 行列式、可逆与 Cramer">Day 2 · 行列式、可逆与 Cramer<span>6</span></a><a href="#grp-Day 3 · 向量空间、基、秩与变换">Day 3 · 向量空间、基、秩与变换<span>8</span></a><a href="#grp-Day 4 · 特征值、重数与对角化">Day 4 · 特征值、重数与对角化<span>7</span></a><a href="#grp-正交、最小二乘与矩阵分解">正交、最小二乘与矩阵分解<span>10</span></a><a href="#grp-拓展（不考）">拓展（不考）<span>4</span></a><a href="#grp-速查与复习">速查与复习<span>5</span></a></nav>
+  <nav id="nav"><a href="#grp-Day 1 · 线性方程组与矩阵运算">Day 1 · 线性方程组与矩阵运算<span>3</span></a><a href="#grp-Day 2 · 行列式、可逆与 Cramer">Day 2 · 行列式、可逆与 Cramer<span>7</span></a><a href="#grp-Day 3 · 向量空间、基、秩与变换">Day 3 · 向量空间、基、秩与变换<span>8</span></a><a href="#grp-Day 4 · 特征值、重数与对角化">Day 4 · 特征值、重数与对角化<span>7</span></a><a href="#grp-正交、最小二乘与矩阵分解">正交、最小二乘与矩阵分解<span>10</span></a><a href="#grp-拓展（不考）">拓展（不考）<span>4</span></a><a href="#grp-速查与复习">速查与复习<span>5</span></a></nav>
   <main id="main">
     <section class="group" id="grp-Day 1 · 线性方程组与矩阵运算"><h2 class="gh"><span class="gh-dot"></span>Day 1 · 线性方程组与矩阵运算<span class="gcount">3 篇</span></h2><div class="cards"><details class="card" id="card-linsys" data-idx="0">
 <summary><span class="num">01</span><span class="ctitle">线性方程组与高斯消元</span><span class="ctag">线性方程组</span></summary>
@@ -145,7 +144,7 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 <li><b>列的线性组合</b>：A·B 的第 j 列 = A 乘以 B 的第 j 列 —— B 的每一列在告诉你「把 A 的各列怎么混起来」。</li>
 </ul>
 <div class="toc-mini"><span>本节结构：</span>两种等价的读法 · 所以 AB 一般不等于 BA · 维度规则</div>
-</div></details></div></section><section class="group" id="grp-Day 2 · 行列式、可逆与 Cramer"><h2 class="gh"><span class="gh-dot"></span>Day 2 · 行列式、可逆与 Cramer<span class="gcount">6 篇</span></h2><div class="cards"><details class="card" id="card-cofactor" data-idx="3">
+</div></details></div></section><section class="group" id="grp-Day 2 · 行列式、可逆与 Cramer"><h2 class="gh"><span class="gh-dot"></span>Day 2 · 行列式、可逆与 Cramer<span class="gcount">7 篇</span></h2><div class="cards"><details class="card" id="card-cofactor" data-idx="3">
 <summary><span class="num">04</span><span class="ctitle">代数余子式到底在干什么</span><span class="ctag">行列式</span></summary>
 <div class="cbody">
 <p class="lead">一句话：把 n 阶行列式「拆」成 n 个 (n−1) 阶行列式的带符号和；还不够小就接着拆，直到只剩 1 阶。</p>
@@ -177,8 +176,27 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>三种行变换对 det 的影响 · 化到三角阵就结束了 · 和 LU 分解的关系 · 为什么大矩阵必须用行变换</div>
 </div></details>
-<details class="card" id="card-det-geometry" data-idx="5">
-<summary><span class="num">06</span><span class="ctitle">行列式的几何意义：面积与体积的缩放因子</span><span class="ctag">行列式</span></summary>
+<details class="card" id="card-lu" data-idx="5">
+<summary><span class="num">06</span><span class="ctitle">LU 分解：把消元过程存成一个下三角乘一个上三角</span><span class="ctag">矩阵分解</span></summary>
+<div class="cbody">
+<p class="lead">消元法不只是用来解方程：把每一步乘的倍数收进 L、消元后的矩阵记成 U，就得到 A = LU。选主元（换行）时写成 PA = LU。</p>
+<div class="sec-label">关键公式</div><div class="maths">
+\[A=\begin{bmatrix}2&1\\1&3\end{bmatrix}=\underbrace{\begin{bmatrix}1&0\\\tfrac12&1\end{bmatrix}}_{L}\underbrace{\begin{bmatrix}2&1\\0&\tfrac52\end{bmatrix}}_{U}\]
+\[L=\begin{bmatrix}1&0&0\\2&1&0\\-1&2&1\end{bmatrix},\quad U=\begin{bmatrix}2&1&1\\0&1&0\\0&0&1\end{bmatrix},\quad LU=A\]
+\[A=\begin{bmatrix}0&1\\1&1\end{bmatrix},\quad P=\begin{bmatrix}0&1\\1&0\end{bmatrix},\quad PA=\begin{bmatrix}1&1\\0&1\end{bmatrix}=LU\;(L=I,\;U=PA)\]
+</div>
+<div class="sec-label">要点</div><ul class="pts">
+<li>第 1 列：第 2 行 − 2×第 1 行（l₂₁ = 2），第 3 行 − (−1)×第 1 行（l₃₁ = −1）；</li>
+<li>第 2 列：新的第 3 行 − 2×新的第 2 行（l₃₂ = 2）；</li>
+<li>把倍数按位置填进单位下三角 L，U 是最后的上三角矩阵。</li>
+<li><b>前提</b>：A 必须是方阵；不换行分解还要求消元过程中每个主元都不为 0。</li>
+<li><b>L 的对角线永远是 1</b>，不是主元；主元都在 U 的对角线上。</li>
+<li><b>顺序不能反</b>：直接 A = LU 与 PA = LU 是两回事，先明确用的是哪一种。</li>
+</ul>
+<div class="toc-mini"><span>本节结构：</span>先看 2×2：消元过程本身就是分解 · 3×3 手算步骤 · 为什么默认「不换行」 · 计算器怎么用（默认不换行） · LU 分解有什么用</div>
+</div></details>
+<details class="card" id="card-det-geometry" data-idx="6">
+<summary><span class="num">07</span><span class="ctitle">行列式的几何意义：面积与体积的缩放因子</span><span class="ctag">行列式</span></summary>
 <div class="cbody">
 <p class="lead">det(A) 的绝对值是面积/体积被放大或压缩的倍数，正负号告诉你「定向」有没有被翻面。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -195,8 +213,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>先看最小例子：长方形 · 正负号是什么：有没有翻面 · 为什么叉积那套公式就是 det · 三维：单位立方体的有向体积 · 和前面几篇接上</div>
 </div></details>
-<details class="card" id="card-cramer" data-idx="6">
-<summary><span class="num">07</span><span class="ctitle">Cramer 法则：把未知数一个个换成行列式</span><span class="ctag">行列式</span></summary>
+<details class="card" id="card-cramer" data-idx="7">
+<summary><span class="num">08</span><span class="ctitle">Cramer 法则：把未知数一个个换成行列式</span><span class="ctag">行列式</span></summary>
 <div class="cbody">
 <p class="lead">当 A 是 n×n 且 det(A) ≠ 0 时，第 j 个未知数 = 「把 A 的第 j 列换成 b 后的行列式」除以 det(A)。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -213,8 +231,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>最小例子：两方程两未知数 · 求 x：把第 1 列换成 b · 求 y：把第 2 列换成 b · 为什么「换第 j 列」会给出 xⱼ · 什么时候用，什么时候别用 · 两个常见错误</div>
 </div></details>
-<details class="card" id="card-singular" data-idx="7">
-<summary><span class="num">08</span><span class="ctitle">det = 0 为什么就没有逆</span><span class="ctag">可逆性</span></summary>
+<details class="card" id="card-singular" data-idx="8">
+<summary><span class="num">09</span><span class="ctitle">det = 0 为什么就没有逆</span><span class="ctag">可逆性</span></summary>
 <div class="cbody">
 <p class="lead">因为行列式是「体积缩放因子」。为 0 意味着空间被压扁了，压扁之后信息丢了，回不去。</p>
 <div class="sec-label">要点</div><ul class="pts">
@@ -225,8 +243,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>几何图像 · 四句话说的是一件事</div>
 </div></details>
-<details class="card" id="card-adjugate" data-idx="8">
-<summary><span class="num">09</span><span class="ctitle">伴随矩阵与求逆公式</span><span class="ctag">可逆性</span></summary>
+<details class="card" id="card-adjugate" data-idx="9">
+<summary><span class="num">10</span><span class="ctitle">伴随矩阵与求逆公式</span><span class="ctag">可逆性</span></summary>
 <div class="cbody">
 <p class="lead">把余子式矩阵转置一下得到伴随矩阵 adj(A)，它直接给出求逆公式 A⁻¹ = adj(A)/det(A)。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -238,8 +256,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 <li>2×2 有超好记的口诀：主对角互换、副对角变号，再除以 det。</li>
 </ul>
 <div class="toc-mini"><span>本节结构：</span>从余子式矩阵到伴随矩阵 · 为什么它能求逆 · 它和 Gauss 求逆的关系 · 三个结论打包带走</div>
-</div></details></div></section><section class="group" id="grp-Day 3 · 向量空间、基、秩与变换"><h2 class="gh"><span class="gh-dot"></span>Day 3 · 向量空间、基、秩与变换<span class="gcount">8 篇</span></h2><div class="cards"><details class="card" id="card-vectorspace" data-idx="9">
-<summary><span class="num">10</span><span class="ctitle">向量空间到底是什么</span><span class="ctag">空间</span></summary>
+</div></details></div></section><section class="group" id="grp-Day 3 · 向量空间、基、秩与变换"><h2 class="gh"><span class="gh-dot"></span>Day 3 · 向量空间、基、秩与变换<span class="gcount">8 篇</span></h2><div class="cards"><details class="card" id="card-vectorspace" data-idx="10">
+<summary><span class="num">11</span><span class="ctitle">向量空间到底是什么</span><span class="ctag">空间</span></summary>
 <div class="cbody">
 <p class="lead">向量空间 = 一个「加法 + 数乘」都不会漏出去的集合；子空间 = 它内部同样不漏的那一块。</p>
 <div class="sec-label">要点</div><ul class="pts">
@@ -252,8 +270,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>从最熟悉的例子说起 · 那为什么还要专门起个名字？ · 八条公理其实在管三件事 · 子空间：不用重新验八条 · 一个特别会骗人的例子 · 为什么总强调「经过原点」</div>
 </div></details>
-<details class="card" id="card-basis" data-idx="10">
-<summary><span class="num">11</span><span class="ctitle">基与维数：为什么「基」这么好用</span><span class="ctag">空间</span></summary>
+<details class="card" id="card-basis" data-idx="11">
+<summary><span class="num">12</span><span class="ctitle">基与维数：为什么「基」这么好用</span><span class="ctag">空间</span></summary>
 <div class="cbody">
 <p class="lead">基 = 一组「不多也不少」的向量：少一个撑不满，多一个是多余。维数 = 基里向量的个数。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -268,8 +286,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>一句话定义 · 「不多也不少」的两边 · 维数 = 基里向量的个数 · 为什么维数是良定义的（一个常被跳过的问题） · 基不唯一，但「坐标」唯一 · 怎么快速判断一组向量是不是基</div>
 </div></details>
-<details class="card" id="card-spaces" data-idx="11">
-<summary><span class="num">12</span><span class="ctitle">一个矩阵里住着三个空间</span><span class="ctag">空间</span></summary>
+<details class="card" id="card-spaces" data-idx="12">
+<summary><span class="num">13</span><span class="ctitle">一个矩阵里住着三个空间</span><span class="ctag">空间</span></summary>
 <div class="cbody">
 <p class="lead">任何矩阵 A 都自带三个子空间：列空间 Col(A)、行空间 Row(A)、零空间 Nul(A)。它们分别回答三个不同的问题。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -287,8 +305,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>三个空间，三句话 · 它们住在哪个空间里 · 最大的坑：求基时「从哪个矩阵取」 · 为什么列空间的基不能照搬化简后的列</div>
 </div></details>
-<details class="card" id="card-change-basis" data-idx="12">
-<summary><span class="num">13</span><span class="ctitle">换基：同一个向量，两套坐标</span><span class="ctag">换基</span></summary>
+<details class="card" id="card-change-basis" data-idx="13">
+<summary><span class="num">14</span><span class="ctitle">换基：同一个向量，两套坐标</span><span class="ctag">换基</span></summary>
 <div class="cbody">
 <p class="lead">向量还是那支箭头，变的只是「用哪几根尺子去量」。这篇把 [x]_B、P_{C←B} 和「方向为什么总是反着来」一次讲清楚。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -309,8 +327,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>先分清：向量 ≠ 坐标 · 换基矩阵：一台坐标翻译机 · 最省事的算法：第 j 列 = b_j 用 C 写出来的坐标 · 完整算例（Homework 6 第 3 题） · 最容易翻车：基和坐标是反着来的 · 三个常见坑 · 它其实是后面两篇的地基</div>
 </div></details>
-<details class="card" id="card-rank" data-idx="13">
-<summary><span class="num">14</span><span class="ctitle">秩到底在说什么</span><span class="ctag">秩</span></summary>
+<details class="card" id="card-rank" data-idx="14">
+<summary><span class="num">15</span><span class="ctitle">秩到底在说什么</span><span class="ctag">秩</span></summary>
 <div class="cbody">
 <p class="lead">秩 = 这个矩阵里「真正独立的信息」有几条。</p>
 <div class="sec-label">要点</div><ul class="pts">
@@ -320,8 +338,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>三个等价的说法 · 秩不足意味着什么</div>
 </div></details>
-<details class="card" id="card-nullity" data-idx="14">
-<summary><span class="num">15</span><span class="ctitle">零空间与零度：被「压平」的那部分</span><span class="ctag">秩</span></summary>
+<details class="card" id="card-nullity" data-idx="15">
+<summary><span class="num">16</span><span class="ctitle">零空间与零度：被「压平」的那部分</span><span class="ctag">秩</span></summary>
 <div class="cbody">
 <p class="lead">零空间 Nul(A) 是所有满足 A·x = 0 的向量；零度 nullity(A) 是它的维数 —— 也就是自由变量的个数。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -337,8 +355,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>先想一个画面 · 它有什么实际意义 · 怎么算零度：数自由变量 · 完整的小例子 · 一个容易漏掉的边界情况</div>
 </div></details>
-<details class="card" id="card-rank-nullity" data-idx="15">
-<summary><span class="num">16</span><span class="ctitle">秩-零度定理：一个等式串起整章</span><span class="ctag">秩</span></summary>
+<details class="card" id="card-rank-nullity" data-idx="16">
+<summary><span class="num">17</span><span class="ctitle">秩-零度定理：一个等式串起整章</span><span class="ctag">秩</span></summary>
 <div class="cbody">
 <p class="lead">rank(A) + nullity(A) = n（列数）。看似简单，但它把主元、自由变量、独立性、可解性全绑在了一起。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -358,8 +376,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>定理本身 · 它为什么有用：一根绳子，两头互相牵制 · 拿它回答「那个经典六连问」 · 方阵的特权：正方形时更简单</div>
 </div></details>
-<details class="card" id="card-transform" data-idx="16">
-<summary><span class="num">17</span><span class="ctitle">线性变换 T(x)：从函数到矩阵</span><span class="ctag">变换</span></summary>
+<details class="card" id="card-transform" data-idx="17">
+<summary><span class="num">18</span><span class="ctitle">线性变换 T(x)：从函数到矩阵</span><span class="ctag">变换</span></summary>
 <div class="cbody">
 <p class="lead">线性变换是一个「保持加法与数乘」的函数 T: Rⁿ→Rᵐ；只要守住这两条，它一定能写成一个矩阵乘法 T(x) = A·x。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -383,8 +401,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 <li>T <b>one-to-one（单射）</b> ⇔ ker T = {0}；T <b>onto（满射）</b> ⇔ im T = Rᵐ。</li>
 </ul>
 <div class="toc-mini"><span>本节结构：</span>一句话抓住它 · 先排除一个常见误会 · 为什么一定能写成 T(x) = A·x · 2D 里几个必须认识的矩阵 · 核与像：变换把什么压没了、又能造出什么 · 维数怎么对得上：秩-零度 · 复合与逆 · 完整走一个例子</div>
-</div></details></div></section><section class="group" id="grp-Day 4 · 特征值、重数与对角化"><h2 class="gh"><span class="gh-dot"></span>Day 4 · 特征值、重数与对角化<span class="gcount">7 篇</span></h2><div class="cards"><details class="card" id="card-eigen" data-idx="17">
-<summary><span class="num">18</span><span class="ctitle">特征值 / 特征向量的几何意义</span><span class="ctag">特征值</span></summary>
+</div></details></div></section><section class="group" id="grp-Day 4 · 特征值、重数与对角化"><h2 class="gh"><span class="gh-dot"></span>Day 4 · 特征值、重数与对角化<span class="gcount">7 篇</span></h2><div class="cards"><details class="card" id="card-eigen" data-idx="18">
+<summary><span class="num">19</span><span class="ctitle">特征值 / 特征向量的几何意义</span><span class="ctag">特征值</span></summary>
 <div class="cbody">
 <p class="lead">Av = λv 的意思是：向量 v 在这个变换下&lt;b&gt;仍留在原来那条直线上&lt;/b&gt;，只是被缩放了 λ 倍。</p>
 <div class="sec-label">要点</div><ul class="pts">
@@ -394,8 +412,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>为什么重要 · 特征值告诉你什么 · 为什么有些矩阵不能对角化</div>
 </div></details>
-<details class="card" id="card-charpoly" data-idx="18">
-<summary><span class="num">19</span><span class="ctitle">特征方程：特征值是怎么「算」出来的</span><span class="ctag">特征方程</span></summary>
+<details class="card" id="card-charpoly" data-idx="19">
+<summary><span class="num">20</span><span class="ctitle">特征方程：特征值是怎么「算」出来的</span><span class="ctag">特征方程</span></summary>
 <div class="cbody">
 <p class="lead">别被名字吓到：把 det(A − λI) 当成一个普通的 λ 多项式，令它等于 0，解出来的根就是特征值。这篇只讲三件事 —— 这一步为什么成立、跟着算一遍、算完怎么检查。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -410,8 +428,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>先不管公式，想一件小事 · 跟着算一遍：A = [[4, 1], [2, 3]] · 有了 λ，v 怎么来 · 重数怎么数（AM / GM） · 上三角矩阵：特征值白送</div>
 </div></details>
-<details class="card" id="card-mult" data-idx="19">
-<summary><span class="num">20</span><span class="ctitle">代数重数 vs 几何重数：一个特征值能占几个方向</span><span class="ctag">重数</span></summary>
+<details class="card" id="card-mult" data-idx="20">
+<summary><span class="num">21</span><span class="ctitle">代数重数 vs 几何重数：一个特征值能占几个方向</span><span class="ctag">重数</span></summary>
 <div class="cbody">
 <p class="lead">同一个特征值，为什么有时能撑起两条独立特征向量、有时只剩一条？区别就藏在两个「重数」里。这篇把代数重数 AM 和几何重数 GM 讲清楚，并说明它俩如何一句话决定矩阵能不能对角化。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -430,8 +448,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>一句话定义 · 一条永远成立的不等式：GM ≤ AM · 为什么 GM ≤ AM：换一组基就看懂了 · 为什么它决定对角化 · 例一：GM 真的小于 AM（不可对角化） · 例二：AM = 2 但 GM 也 = 2（可以对角化）</div>
 </div></details>
-<details class="card" id="card-eigen-howto" data-idx="20">
-<summary><span class="num">21</span><span class="ctitle">手算特征值与特征向量（四步拆解）</span><span class="ctag">特征值</span></summary>
+<details class="card" id="card-eigen-howto" data-idx="21">
+<summary><span class="num">22</span><span class="ctitle">手算特征值与特征向量（四步拆解）</span><span class="ctag">特征值</span></summary>
 <div class="cbody">
 <p class="lead">Av = λv 看懂了，怎么真的把 λ 和 v 算出来？这篇用一个 2×2 例子把全过程拆开：&lt;b&gt;写多项式 → 解方程 → 求零空间 → 代回验证&lt;/b&gt;。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -452,8 +470,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>先看清方程在说什么 · 四步走总览 · 完整算例：A = [[4, 1], [2, 3]] · 快捷性质：省算力，也用来自查 · 什么时候会卡住</div>
 </div></details>
-<details class="card" id="card-similar" data-idx="21">
-<summary><span class="num">22</span><span class="ctitle">矩阵相似性：同一个变换，换一套坐标</span><span class="ctag">相似</span></summary>
+<details class="card" id="card-similar" data-idx="22">
+<summary><span class="num">23</span><span class="ctitle">矩阵相似性：同一个变换，换一套坐标</span><span class="ctag">相似</span></summary>
 <div class="cbody">
 <p class="lead">相似矩阵 B = P⁻¹AP 的意思是：它们描述的是&lt;b&gt;同一个线性变换&lt;/b&gt;，只是用了不同的基（坐标）。长得不同，「本质」完全一样。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -475,8 +493,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>定义 · 几何直觉：同一件事，两套坐标 · 相似一定保持的量（不变量） · 一个具体例子：把 A 化成对角阵 · 反过来不成立：特征值相同 ≠ 相似 · 和「可对角化」的关系 · 怎么快速判断两个矩阵是否相似</div>
 </div></details>
-<details class="card" id="card-diagonalize" data-idx="22">
-<summary><span class="num">23</span><span class="ctitle">对角化：给矩阵换一套最省事的坐标</span><span class="ctag">对角化</span></summary>
+<details class="card" id="card-diagonalize" data-idx="23">
+<summary><span class="num">24</span><span class="ctitle">对角化：给矩阵换一套最省事的坐标</span><span class="ctag">对角化</span></summary>
 <div class="cbody">
 <p class="lead">如果 A 能凑齐 n 个线性无关的特征向量，就能写成 A = PDP⁻¹：拿特征向量当坐标轴时，这个变换只做缩放，麻烦的坐标混合全没了。这篇讲它是什么、什么时候能做，以及最好用的 Aᵏ。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -498,8 +516,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>一句话直觉 · 为什么这不是「作弊」 · 先补两个缩写：AM 和 GM · 什么时候能，什么时候不能 · 最好用的地方：算高次幂 · 五步法：照着做就行 · 技巧一：D 是「抄」出来的，不是算出来的 · 技巧二：P⁻¹ 的口诀，以及「能躲就躲」 · 完整例子：3×3 有重根也能对角化</div>
 </div></details>
-<details class="card" id="card-complex-eigen" data-idx="23">
-<summary><span class="num">24</span><span class="ctitle">复特征值：旋转藏在实矩阵里</span><span class="ctag">特征值</span></summary>
+<details class="card" id="card-complex-eigen" data-idx="24">
+<summary><span class="num">25</span><span class="ctitle">复特征值：旋转藏在实矩阵里</span><span class="ctag">特征值</span></summary>
 <div class="cbody">
 <p class="lead">实矩阵也会有复数特征值。这不算错 —— 它是在告诉你：这个变换在旋转，实平面上根本没有不动的方向。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -521,8 +539,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 <li>a < 0 且 b > 0 ⇒ θ = 180° − 56.31° = 123.69°。</li>
 </ul>
 <div class="toc-mini"><span>本节结构：</span>复数是从哪冒出来的 · 实 λ 与复 λ 的对照 · 把复数结果变回实的：三步 · 手上只有 tan⁻¹ 键：θ 怎么手算 · 例题：就是作业 P9 的 A = [[2,−3],[3,2]] · 再看一个 a &lt; 0 的情况 · 完整算一个：A = [[3,−2],[1,1]] · Aᵏ 与三种轨迹 · 判别式的三种情况 · 四个常见错误 · 符号别弄反</div>
-</div></details></div></section><section class="group" id="grp-正交、最小二乘与矩阵分解"><h2 class="gh"><span class="gh-dot"></span>正交、最小二乘与矩阵分解<span class="gcount">10 篇</span></h2><div class="cards"><details class="card" id="card-dot-product" data-idx="24">
-<summary><span class="num">25</span><span class="ctitle">点积到底在量什么</span><span class="ctag">内积与正交</span></summary>
+</div></details></div></section><section class="group" id="grp-正交、最小二乘与矩阵分解"><h2 class="gh"><span class="gh-dot"></span>正交、最小二乘与矩阵分解<span class="gcount">10 篇</span></h2><div class="cards"><details class="card" id="card-dot-product" data-idx="25">
+<summary><span class="num">26</span><span class="ctitle">点积到底在量什么</span><span class="ctag">内积与正交</span></summary>
 <div class="cbody">
 <p class="lead">对应分量相乘再相加，看着只是个算式；其实它量的是「两个向量有多同向」，也是所有投影公式的分子。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -536,8 +554,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>先会算，再谈它在量什么 · 三个立刻能用的结论 · 投影：点积最实在的用途 · 矩阵乘法里全是点积 · 那叉积呢</div>
 </div></details>
-<details class="card" id="card-orthogonal" data-idx="25">
-<summary><span class="num">26</span><span class="ctitle">正交矩阵与正交变换</span><span class="ctag">正交变换</span></summary>
+<details class="card" id="card-orthogonal" data-idx="26">
+<summary><span class="num">27</span><span class="ctitle">正交矩阵与正交变换</span><span class="ctag">正交变换</span></summary>
 <div class="cbody">
 <p class="lead">正交矩阵就是「保长度、保角度」的变换：转置等于逆，QᵀQ = I。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -545,8 +563,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </div>
 <div class="toc-mini"><span>本节结构：</span>定义 · 几何意义：刚性运动 · 行列式只有 ±1 · 和特征值的关系</div>
 </div></details>
-<details class="card" id="card-projection" data-idx="26">
-<summary><span class="num">27</span><span class="ctitle">正交投影：把向量压到一条线上</span><span class="ctag">正交投影</span></summary>
+<details class="card" id="card-projection" data-idx="27">
+<summary><span class="num">28</span><span class="ctitle">正交投影：把向量压到一条线上</span><span class="ctag">正交投影</span></summary>
 <div class="cbody">
 <p class="lead">想在一条直线（或一个子空间）上找向量的「影子」，办法只有一句：让误差垂直于那条线。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -562,8 +580,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>先把问题拆成两段 · 公式只用到「垂直 ⟺ 点积为 0」 · 为什么 p 是 L 上离 b 最近的点 · 投到子空间：把 u 换成矩阵 A · 三个常见错误</div>
 </div></details>
-<details class="card" id="card-orthonormal-basis" data-idx="27">
-<summary><span class="num">28</span><span class="ctitle">正交集与标准正交基：坐标不用解方程</span><span class="ctag">正交与子空间</span></summary>
+<details class="card" id="card-orthonormal-basis" data-idx="28">
+<summary><span class="num">29</span><span class="ctitle">正交集与标准正交基：坐标不用解方程</span><span class="ctag">正交与子空间</span></summary>
 <div class="cbody">
 <p class="lead">选一组两两垂直、长度都是 1 的基，坐标只要点积就能读出来；正交矩阵 QᵀQ = I 也只是这件事的矩阵写法。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -580,8 +598,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>三个词别混 · 两个立即可用的结论 · 为什么 QᵀQ = I · 完整算一个 · 从「正交」到「标准正交」 · 三个坑</div>
 </div></details>
-<details class="card" id="card-gram-schmidt" data-idx="28">
-<summary><span class="num">29</span><span class="ctitle">Gram-Schmidt：把一组歪基掰正</span><span class="ctag">正交化</span></summary>
+<details class="card" id="card-gram-schmidt" data-idx="29">
+<summary><span class="num">30</span><span class="ctitle">Gram-Schmidt：把一组歪基掰正</span><span class="ctag">正交化</span></summary>
 <div class="cbody">
 <p class="lead">不换空间，只换一组两两垂直的基；每一步都在做「正交分解」——减掉新向量在已有方向上的投影，只留垂直剩余。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -600,8 +618,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>为什么要把基掰正 · 先看清一件事：正交分解 · 先给一个最干净的例子 · 两个向量：核心全在这 · 三个及以上：每个方向都要减干净 · 单位化：从正交到标准正交 · 一个完整的三维例子 · 和 QR 分解的关系 · 两个容易踩的点</div>
 </div></details>
-<details class="card" id="card-orthogonal-complement" data-idx="29">
-<summary><span class="num">30</span><span class="ctitle">正交补集：把整个空间劈成两半</span><span class="ctag">正交与子空间</span></summary>
+<details class="card" id="card-orthogonal-complement" data-idx="30">
+<summary><span class="num">31</span><span class="ctitle">正交补集：把整个空间劈成两半</span><span class="ctag">正交与子空间</span></summary>
 <div class="cbody">
 <p class="lead">W^⊥ 是所有「与 W 里每个向量都垂直」的向量。它把「两条线垂直」推广到整个子空间，也是投影、最小二乘和四个子空间共用的语言。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -626,8 +644,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>定义只有一行 · 四条性质，背下来就够用 · 投影公式速查：从正交补一步写出来 · 怎么算：把问题变成解方程组 · 四个基本子空间就是两对正交补 · 无解方程组为什么要求正规方程 · 三个常见错误</div>
 </div></details>
-<details class="card" id="card-four-spaces" data-idx="30">
-<summary><span class="num">31</span><span class="ctitle">四个基本子空间：一张图装下 A 的全部结构</span><span class="ctag">正交与子空间</span></summary>
+<details class="card" id="card-four-spaces" data-idx="31">
+<summary><span class="num">32</span><span class="ctitle">四个基本子空间：一张图装下 A 的全部结构</span><span class="ctag">正交与子空间</span></summary>
 <div class="cbody">
 <p class="lead">一个 m×n 的 A 把 Rⁿ 送到 Rᵐ，同时藏着四个子空间：两个在输入侧，两个在输出侧。它们两两垂直，维数刚好凑满两边。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -646,8 +664,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>先认全这四个 · 维数：秩-零度定理用两次 · 最关键的一句：它们是正交补 · 完整算一个：A = [[1,2,1],[2,4,2]] · 各自的基怎么求 · 为什么叫「线性代数基本定理」</div>
 </div></details>
-<details class="card" id="card-least-squares" data-idx="31">
-<summary><span class="num">32</span><span class="ctitle">最小二乘：解不出来，就找最近的那个</span><span class="ctag">矩阵分解</span></summary>
+<details class="card" id="card-least-squares" data-idx="32">
+<summary><span class="num">33</span><span class="ctitle">最小二乘：解不出来，就找最近的那个</span><span class="ctag">矩阵分解</span></summary>
 <div class="cbody">
 <p class="lead">A·x = b 经常无解。别硬解，改成让误差向量最短 —— 几何上就是把 b 投影到 Col(A) 上。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -669,8 +687,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>先看只有一列：一次投影就够了 · 先接受「无解」是常态 · 做法一：先把 b 投影到 Col(A)，再解（了解即可） · 做法二：正规方程 AᵀA（主力，计算器用这个） · 把三点拟合算完（用做法二） · 三个常见错误 · 数值上更稳的做法</div>
 </div></details>
-<details class="card" id="card-qr-decomposition" data-idx="32">
-<summary><span class="num">33</span><span class="ctitle">QR 分解：把 Gram-Schmidt 写成矩阵</span><span class="ctag">矩阵分解</span></summary>
+<details class="card" id="card-qr-decomposition" data-idx="33">
+<summary><span class="num">34</span><span class="ctitle">QR 分解：把 Gram-Schmidt 写成矩阵</span><span class="ctag">矩阵分解</span></summary>
 <div class="cbody">
 <p class="lead">把 A 的列逐个正交化，最后得到的就是 A = QR：Q 的列标准正交，R 是上三角。它不是新算法，只是 Gram-Schmidt 的矩阵版本。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -692,8 +710,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>30 秒直觉版：几乎不用算的一次 · 分解里各是什么 · R 的每一项都是从 Gram-Schmidt 里读出来的 · 完整算一个：A = [[1,1],[1,0]] · 为什么值得多这一步 · 两个常见误解</div>
 </div></details>
-<details class="card" id="card-svd" data-idx="33">
-<summary><span class="num">34</span><span class="ctitle">SVD：任何矩阵都是「转、拉、再转」</span><span class="ctag">矩阵分解</span></summary>
+<details class="card" id="card-svd" data-idx="34">
+<summary><span class="num">35</span><span class="ctitle">SVD：任何矩阵都是「转、拉、再转」</span><span class="ctag">矩阵分解</span></summary>
 <div class="cbody">
 <p class="lead">特征值只对方阵有话说；SVD 对任意 m×n 矩阵都成立。A = UΣVᵀ 还顺手把四个基本子空间一次摆齐。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -711,8 +729,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 <li><b>数值秩</b>：σᵢ 小到接近 0 的方向几乎被压没，矩阵就病态。</li>
 </ul>
 <div class="toc-mini"><span>本节结构：</span>分解长什么样 · 怎么算出来：三步 · 和四个子空间严丝合缝 · 完整算一个：A = [[1,1],[0,0]] · 它能干什么 · 千万别和特征值搞混</div>
-</div></details></div></section><section class="group" id="grp-拓展（不考）"><h2 class="gh"><span class="gh-dot"></span>拓展（不考）<span class="gcount">4 篇</span></h2><div class="cards"><details class="card" id="card-jordan-form" data-idx="34">
-<summary><span class="num">35</span><span class="ctitle">Jordan 形：不可对角化时最接近对角的样子</span><span class="ctag">拓展</span></summary>
+</div></details></div></section><section class="group" id="grp-拓展（不考）"><h2 class="gh"><span class="gh-dot"></span>拓展（不考）<span class="gcount">4 篇</span></h2><div class="cards"><details class="card" id="card-jordan-form" data-idx="35">
+<summary><span class="num">36</span><span class="ctitle">Jordan 形：不可对角化时最接近对角的样子</span><span class="ctag">拓展</span></summary>
 <div class="cbody">
 <p class="lead">特征向量不够用的时候，补上「广义特征向量」就能凑齐一组基；在那组基下 A 不是对角阵，但只比对角阵多一条上对角线的 1 —— 这就是 Jordan 形。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -729,8 +747,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>先说清楚：这篇不考 · 对角化到底卡在哪 · 广义特征向量：把缺口补上 · 在这组基下，A 变成什么 · Jordan 形的一般样子 · 有什么用：Aᵏ 仍然好算</div>
 </div></details>
-<details class="card" id="card-ls-applications" data-idx="35">
-<summary><span class="num">36</span><span class="ctitle">最小二乘用在哪：曲线拟合与傅里叶系数</span><span class="ctag">拓展</span></summary>
+<details class="card" id="card-ls-applications" data-idx="36">
+<summary><span class="num">37</span><span class="ctitle">最小二乘用在哪：曲线拟合与傅里叶系数</span><span class="ctag">拓展</span></summary>
 <div class="cbody">
 <p class="lead">最小二乘不是考试重点，但它是「用正交性做近似」的通用机器：拟合直线是解正规方程，傅里叶系数只是把坐标轴换成一组正交函数。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -746,8 +764,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>先说清楚：这篇不考 · 应用一：用直线拟合数据 · 应用二：傅里叶系数 = 正交基上的坐标 · 一句话把两者连起来</div>
 </div></details>
-<details class="card" id="card-markov-chain" data-idx="36">
-<summary><span class="num">37</span><span class="ctitle">Markov 链与矩阵幂：预测长期行为</span><span class="ctag">拓展</span></summary>
+<details class="card" id="card-markov-chain" data-idx="37">
+<summary><span class="num">38</span><span class="ctitle">Markov 链与矩阵幂：预测长期行为</span><span class="ctag">拓展</span></summary>
 <div class="cbody">
 <p class="lead">考完对角化就能看懂一个很实用的东西：第 k 步状态就是 Pᵏ 乘初始向量，而 Pᵏ 完全由特征值决定 —— 特征值 1 给稳态，另一个特征值决定收敛快慢。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -763,8 +781,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>先说清楚：这篇不考 · 例一：状态向量与稳态（Q1） · 闭式解：对角化直接给出 xₖ · 例二：John 的心情（Q2） · 关键在「第二个特征值」</div>
 </div></details>
-<details class="card" id="card-hill-cipher" data-idx="37">
-<summary><span class="num">38</span><span class="ctitle">Linear algebra in cryptography: the Hill cipher</span><span class="ctag">拓展</span></summary>
+<details class="card" id="card-hill-cipher" data-idx="38">
+<summary><span class="num">39</span><span class="ctitle">Linear algebra in cryptography: the Hill cipher</span><span class="ctag">拓展</span></summary>
 <div class="cbody">
 <p class="lead">Turn letters into numbers, a group of letters into a vector, then multiply by an invertible matrix — that's the Hill cipher. Decryption multiplies by the inverse; cryptanalysis solves for the key from known plaintext–ciphertext pairs.</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -783,8 +801,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 <li>Room to go deeper: larger keys, what happens when det is not coprime to 26, and why linear maps are vulnerable to known-plaintext attacks compared with modern ciphers.</li>
 </ul>
 <div class="toc-mini"><span>本节结构：</span>First: this is not examined · Example 1: design a cipher and encrypt MATH · Example 2: break an intercepted message · Key point: the determinant decides everything · Why this makes a good project</div>
-</div></details></div></section><section class="group" id="grp-速查与复习"><h2 class="gh"><span class="gh-dot"></span>速查与复习<span class="gcount">5 篇</span></h2><div class="cards"><details class="card" id="card-formulas" data-idx="38">
-<summary><span class="num">39</span><span class="ctitle">公式合集：一张纸装下整门线代</span><span class="ctag">速查</span></summary>
+</div></details></div></section><section class="group" id="grp-速查与复习"><h2 class="gh"><span class="gh-dot"></span>速查与复习<span class="gcount">5 篇</span></h2><div class="cards"><details class="card" id="card-formulas" data-idx="39">
+<summary><span class="num">40</span><span class="ctitle">公式合集：一张纸装下整门线代</span><span class="ctag">速查</span></summary>
 <div class="cbody">
 <p class="lead">考前扫一遍用：只列公式，每条下面说明每个符号是什么。不推导、不举例。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -809,8 +827,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>1. 矩阵与运算 · 2. 逆矩阵与行列式 · 3. 秩、零度与方程组 · 4. 特征值与对角化 · 5. 相似与换基 · 6. 点积、正交与投影 · 7. Gram-Schmidt 与 QR · 8. 正交矩阵 · 9. 最小二乘 · 10. SVD</div>
 </div></details>
-<details class="card" id="card-glossary" data-idx="39">
-<summary><span class="num">40</span><span class="ctitle">术语速查：把这一章的名词串成一张网</span><span class="ctag">术语</span></summary>
+<details class="card" id="card-glossary" data-idx="40">
+<summary><span class="num">41</span><span class="ctitle">术语速查：把这一章的名词串成一张网</span><span class="ctag">术语</span></summary>
 <div class="cbody">
 <p class="lead">dim / rank / nullity / span / basis / Col / Row / Nul —— 一次分清它们各自是什么「种类」的东西。</p>
 <div class="sec-label">关键公式</div><div class="maths">
@@ -830,8 +848,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>先分清「种类」，再记定义 · ① 空间类 —— 它们是「集合」 · ② 集合类 —— 它们是「一组向量的状态」 · ③ 数字类 —— 它们回答「有几个」 · ④ 关系类 —— 把它们绑在一起 · 最容易混的三对 · 还有一对方向相反的：Col 与 Row</div>
 </div></details>
-<details class="card" id="card-practice" data-idx="40">
-<summary><span class="num">41</span><span class="ctitle">更多练习题</span><span class="ctag">练习</span></summary>
+<details class="card" id="card-practice" data-idx="41">
+<summary><span class="num">42</span><span class="ctitle">更多练习题</span><span class="ctag">练习</span></summary>
 <div class="cbody">
 <p class="lead">用计算器验证答案之后，动手做题才能真正掌握。这里有一套带完整步骤的线代作业。</p>
 <div class="sec-label">要点</div><ul class="pts">
@@ -840,8 +858,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>LA-hw：线代作业与解答</div>
 </div></details>
-<details class="card" id="card-final-review" data-idx="41">
-<summary><span class="num">42</span><span class="ctitle">期末复习自查：全部讲义速查</span><span class="ctag">复习</span></summary>
+<details class="card" id="card-final-review" data-idx="42">
+<summary><span class="num">43</span><span class="ctitle">期末复习自查：全部讲义速查</span><span class="ctag">复习</span></summary>
 <div class="cbody">
 <p class="lead">把整门课的知识压缩成一张可搜索、可折叠的速查表：每篇一句话核心 + 关键公式 + 要点，考前自己过一遍，哪里卡就回来看对应讲义。</p>
 <div class="sec-label">要点</div><ul class="pts">
@@ -856,8 +874,8 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
 </ul>
 <div class="toc-mini"><span>本节结构：</span>怎么用 · 自查清单</div>
 </div></details>
-<details class="card" id="card-final-mock" data-idx="42">
-<summary><span class="num">43</span><span class="ctitle">期末模拟小测：15 题自查</span><span class="ctag">复习</span></summary>
+<details class="card" id="card-final-mock" data-idx="43">
+<summary><span class="num">44</span><span class="ctitle">期末模拟小测：15 题自查</span><span class="ctag">复习</span></summary>
 <div class="cbody">
 <p class="lead">按老师 Day 1–4 复习结构出的一套小 mock：每题都是全新数字，先在纸上做，再展开对答案；哪里卡住就回对应讲义。</p>
 <div class="sec-label">要点</div><ul class="pts">
@@ -871,7 +889,7 @@ footer { max-width:1180px; margin:0 auto; padding:8px 22px 40px;
     <div class="empty" id="empty" hidden>没有匹配的知识点，换个关键词试试。</div>
   </main>
 </div>
-<footer>数据源：LA Helper 的 43 篇双语讲义 · 公式由 MathJax 渲染 · 单文件，零网络请求</footer>
+<footer>数据源：LA Helper 的 44 篇双语讲义 · 公式由 MathJax 渲染 · 单文件，零网络请求</footer>
 <script>
 (function(){
   var q=document.getElementById('q'), cards=[].slice.call(document.querySelectorAll('.card')),

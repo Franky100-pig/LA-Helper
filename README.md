@@ -27,7 +27,7 @@ Just pick the one that fits your workflow:
 - **Square-matrix inverse** (Gauss-Jordan, with steps)
 - **Left / right inverse** (given when full column / row rank; explains why when it is not)
 - **Moore-Penrose pseudo-inverse** (general)
-- **LU decomposition** (with partial pivoting, PA = LU, with steps)
+- **LU decomposition** (no row swaps by default, A = LU; tick the P option and supply your own permutation matrix for PA = LU; with steps)
 - **Augmented-matrix solve** ([A|b] → RREF; unique / no solution / infinitely many, plus a null-space basis)
 - **REF and Step-by-Step Gauss-Jordan RREF Visualizer**: Line-by-line elementary row operations (e.g. $R_2 \leftarrow R_2 - 2R_1$), intermediate matrix snapshots, pivot and row highlighting, with interactive playback
 - **Eigenvalues / Eigenvectors & Step-by-Step Characteristic Polynomial Factoring**: Derives $A - \lambda I$, expanded $p(\lambda) = \det(A - \lambda I) = 0$, factored form, algebraic multiplicity (AM), eigenspace equation solving, and geometric multiplicity (GM) basis vectors

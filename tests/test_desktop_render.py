@@ -117,7 +117,9 @@ def test_ref_steps_render_cleanly():
 
 
 def test_lu_matrices_show_fractions_not_sqrt():
-    out = _Harness.render([[2, 1, 1], [4, 1, 3], [-2, 2, 1]], op="lu")
+    # Default LU does not pivot; this matrix keeps a nonzero pivot at every
+    # step and still produces exact fractions (1/2) in L and U.
+    out = _Harness.render([[2, 1, 1], [1, 3, 2], [4, 1, 0]], op="lu")
     text = "\n".join(out)
     assert "1/2" in text                  # exact fraction preserved
     assert "L（单位下三角）" in text

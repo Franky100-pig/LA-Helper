@@ -43,7 +43,7 @@ _FUNCS = {
     "transpose": (1, 1, "transpose", False),
     "T":         (1, 1, "transpose", False),
     "pinv":      (1, 1, "pseudo_inverse", False),
-    "lu":        (1, 1, "lu", True),
+    "lu":        (1, 2, "lu", True),
     "solve":     (2, 2, "solve", True),
     "eigen":     (1, 1, "eigen", True),
     "diagonalize": (1, 1, "diagonalize", True),

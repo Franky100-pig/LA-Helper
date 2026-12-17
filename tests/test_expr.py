@@ -216,6 +216,17 @@ def test_lu_matches_dropdown():
     assert ok("lu(A)") == compute("lu", A)
 
 
+def test_lu_with_p_matches_dropdown():
+    P = [["0", "1"], ["1", "0"]]
+    assert ok("lu(S, P)", lib={"S": [["0", "1"], ["1", "1"]], "P": P}) == compute(
+        "lu", [["0", "1"], ["1", "1"]], P)
+
+
+def test_lu_rejects_three_arguments():
+    P = [["0", "1"], ["1", "0"]]
+    assert "参数" in bad("lu(S, P, P)", lib={"S": [["0", "1"], ["1", "1"]], "P": P})
+
+
 def test_solve_matches_dropdown():
     assert ok("solve(A, v)") == compute("solve", A, V)
 

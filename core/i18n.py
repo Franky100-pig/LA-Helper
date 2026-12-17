@@ -127,6 +127,32 @@ MESSAGES = {
         "zh": "未知运算：{op}",
         "en": "Unknown operation: {op}",
     },
+    # --- lu.py: LU decomposition validation and zero-pivot errors -----------
+    "err.lu.not_square": {
+        "zh": "LU 分解需要方阵：A 是 {rows}×{cols}",
+        "en": "LU decomposition needs a square matrix: A is {rows}×{cols}",
+    },
+    "err.lu.p_shape": {
+        "zh": "语法错误，矩阵类型不符：P 必须是 {n}×{n} 的置换矩阵，收到 {rows}×{cols}",
+        "en": "Syntax error, wrong matrix type: P must be a {n}×{n} permutation matrix, got {rows}×{cols}",
+    },
+    "err.lu.p_not_perm": {
+        "zh": "语法错误，矩阵类型不符：P 必须是置换矩阵（每行每列恰有一个 1，其余元素全是 0）",
+        "en": "Syntax error, wrong matrix type: P must be a permutation matrix (exactly one 1 in each row and column, all other entries 0)",
+    },
+    "err.lu.zero_pivot": {
+        "zh": "第 {k} 步主元为 0：不做行变换时无法继续 A=LU。若允许换行，请勾选行变换并填写置换矩阵 P 计算 PA=LU",
+        "en": "Zero pivot at step {k}: A=LU cannot continue without row swaps. To allow swaps, tick the row-swap option and enter a permutation matrix P for PA=LU",
+    },
+    "err.lu.zero_pivot_pa": {
+        "zh": "左乘 P 后第 {k} 步主元仍为 0：这个 P 不能让 PA 在不换行的情况下分解为 LU（可换一个 P，或原矩阵奇异）",
+        "en": "After multiplying by P the pivot at step {k} is still zero: this P does not give an LU factorization of PA without further swaps (try another P, or A may be singular)",
+    },
+    "lu.apply_p": {
+        "zh": "先左乘置换矩阵 P 重排各行，再做不换行的消元（P 由用户填写）",
+        "en": "First left-multiply by the user-supplied permutation matrix P to reorder the rows, then eliminate without further swaps",
+    },
+
     "note.engine.det_zero": {
         "zh": "det(A) = 0：A 奇异，所以 A⁻¹ 不存在",
         "en": "det(A) = 0: A is singular, so A⁻¹ does not exist",
@@ -537,6 +563,10 @@ MESSAGES = {
     "note.row_reduction": {
         "zh": "为什么行列式能用行变换来算",
         "en": "Why row operations can compute a determinant",
+    },
+    "note.lu": {
+        "zh": "LU 分解：把消元过程存成一个下三角乘一个上三角",
+        "en": "LU decomposition: saving elimination as one lower times one upper triangular matrix",
     },
     "note.adjugate": {
         "zh": "伴随矩阵与求逆公式",
