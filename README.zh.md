@@ -11,9 +11,11 @@
 |---|---|---|
 | 🖥 **桌面版** | 平时写作业，想双击就开 | 下载 [Releases](https://github.com/Franky100-pig/LA-Helper/releases) 里的安装包，免装 Python、免联网 |
 | 🌐 **网页版** | 已经装着 Python，想改代码 | `python web/app.py`，自动开浏览器 |
-| ☁️ **在线预览版** | 想在同学电脑 / 手机上演示 | 打开 <https://la-helper.app.workbuddy.host>，浏览器里跑真 Python |
+| ☁️ **在线预览版** | 想在同学电脑 / 手机上演示 | 打开 <https://la-helper.app.workbuddy.host/?sharecode=IHUKP7BAS4>，浏览器里跑真 Python（`?sharecode=` 不能丢） |
 
 ![网页版界面：用代数余子式展开算 det(A)，勾了 Show steps，右侧逐步列出推导过程](docs/c8bd96e3a83024eb39aaea06607c4541.png)
+
+**GitHub Pages 镜像**（同一份静态 Pyodide 构建，push `main` 自动部署）：[计算器](https://franky100-pig.github.io/LA-Helper/) · [全部讲义](https://franky100-pig.github.io/LA-Helper/notes.html) · [期末复习自查表](https://franky100-pig.github.io/LA-Helper/study-guide.html) · [期末模拟小测](https://franky100-pig.github.io/LA-Helper/mock-exam.html) · [AI 答疑](https://franky100-pig.github.io/LA-Helper/ai-help.html)
 
 ## 功能
 - **界面与推导步骤都能中英切换**（不只是按钮 —— 每一步说明、每一条报错、讲义推荐标题都跟着界面语言走）
@@ -22,12 +24,16 @@
 - **方阵求逆**（Gauss-Jordan，带步骤）
 - **左逆 / 右逆**（满列秩 / 满行秩时给出；不满秩时说明原因）
 - **Moore-Penrose 伪逆**（通用）
-- **LU 分解**（含部分主元，PA = LU，带步骤）
+- **LU 分解**（默认不做行变换，A = LU；勾选 P 选项并自己填置换矩阵可算 PA = LU，带步骤）
 - **增广矩阵求解**（[A|b] → RREF，判定唯一解 / 无解 / 无穷多解 + 零空间基）
 - **REF 行阶梯形 与 Gauss-Jordan RREF 最简行阶梯形可视化导学**：逐行展示标准初等行变换（如 $R_2 \leftarrow R_2 - 2R_1$），每步带中间矩阵快照、主元与改动行高亮，支持单步播放
 - **特征值 / 特征向量 与 特征多项式因式分解**：逐步展示特征矩阵 $A - \lambda I$、展开特征多项式 $p(\lambda) = \det(A - \lambda I) = 0$、因式分解、代数重数 (AM)、特征子空间方程求解、几何重数 (GM) 与特征向量基
 - **矩阵对角化 $A = P D P^{-1}$**：自动判定对角化条件（几何重数与代数重数对比），构造特征向量阵 $P$、特征值对角阵 $D$ 与 $P^{-1}$，并在特征值亏损时说明原因
 - **线性变换 $T(x) = A x$**：逐行点积展开每个输出分量，配合讲义理解标准矩阵、核与像
+- **45 篇中英双语讲义**（`notes.html`，网页 / 在线版）：按教学顺序 Day 1–4 → 正交与矩阵分解 → 拓展 → 速查复习排列。每篇都有直觉解释、例子和易错点，不少还有两道自测题、一键跳计算器的「试一试」深链和配套练习链接。全文搜索（标题、知识点、正文）会高亮命中词并显示正文片段；滑到文末自动标记已读。
+- **14 张可交互 Desmos 图**：线性变换、特征方向、张成、换基、旋转、奇异塌缩、列空间/零空间、相似、特征多项式、矩阵幂、复特征值、点积、投影、Gram-Schmidt。每张都有图内标签和中英双语色条图例；角度/正交类图保持等比例单位。
+- **复习工具**：单文件离线的期末复习自查表（`study-guide.html`，45 篇讲义按主题分成可搜索卡片，MathJax 已内联）、15 题期末模拟小测（`mock-exam.html`，答案折叠）、以及 [LA-hw](https://github.com/Franky100-pig/LA-hw) 的配套练习。
+- **AI Help**（`ai-help.html`）：线代答疑，带多条回退线路（含免 Key 兜底）与内存内多轮上下文；讲义底部可带 `?ask=` 预填跳转。自己的 Key 只存 `localStorage`。
 - **行列式、秩、伴随矩阵**（余子式展开与行变换双算法）
 - 所有运算可**开关"显示步骤"**、可**切换小数显示**
 - **导出 PDF 步骤**（网页版 / 在线预览版）：算完点「导出 PDF」，在打印对话框里把目标选成
@@ -158,6 +164,12 @@ python web/app.py        # 自动打开浏览器到 http://127.0.0.1:8000
 无需联网、无需账号。可选参数：`--port 8123`、`--no-browser`、`--verbose`。
 端口被占用时会自动顺延到下一个可用端口。
 
+同一份静态包还提供以下学习页面（在线版可从页头菜单进入）：
+- `notes.html` — 45 篇双语讲义、知识点地图、带高亮片段的搜索、阅读进度和 14 张 Desmos 图
+- `study-guide.html` — 离线期末复习自查表（单文件，零网络请求）
+- `mock-exam.html` — 15 题期末模拟小测（答案可展开）
+- `ai-help.html` — AI 答疑页
+
 ## 输入规则
 单元格只接受**整数、小数、分数**（`1/3`、`-2`、`0.5`、`1e-3`）。
 不认识的字符会直接报错提示，不会静默当变量处理，也不会执行任何表达式
@@ -170,10 +182,12 @@ python web/app.py        # 自动打开浏览器到 http://127.0.0.1:8000
 la-helper/
 ├── core/          # 纯算法层（精确有理数，零 GUI / Web 依赖，全可单测）
 │                  #   engine.py 是唯一分发入口；expr.py 是表达式解析器
-├── web/           # 网页版：app.py 起服务 + index.html / app.js
+├── web/           # 网页版：app.py 起服务 + index.html/app.js，以及 notes.html/notes.js、
+│                  #   notes-page.js、progress.js、desmos.js、ai-help.js、study-guide.html、mock-exam.html
 ├── desktop/       # 桌面版：tkinter GUI + 两个平台的打包脚本
-├── tools/         # build_preview.py：把 core/ 打包成 Pyodide 静态预览
-└── tests/         # pytest，TDD 红绿重构
+├── tools/         # build_preview.py（Pyodide 静态构建）、build_study_guide.py、build_mock_exam.py、
+│                  #   check_all.sh（与 CI 同清单）以及各测试脚本
+└── tests/         # pytest（core + desktop）和 JS/Python 守卫测试
 ```
 - 算法与界面解耦：`core` 只算，`web` / `desktop` 只展示。
 - 数值默认精确分数，勾选"小数显示"可切换为 4 位小数近似。
@@ -182,9 +196,11 @@ la-helper/
 ```bash
 pip install -r requirements-dev.txt
 pytest
+bash tools/check_all.sh --fast   # i18n、JS 守卫、讲义/Desmos 检查、引擎冒烟
 ```
 覆盖：core 各模块、`core.engine` 契约、`core.expr` 表达式（含与下拉框路径的等价性断言、
-以及 `9**9**9` 这类输入的拒绝用例）、输入安全 / 奇异矩阵 / 符号矩阵 / 大矩阵等回归用例。
+以及 `9**9**9` 这类输入的拒绝用例）、输入安全 / 奇异矩阵 / 符号矩阵 / 大矩阵等回归用例；
+JS/Python 守卫脚本覆盖双语字典、讲义/自测/Desmos 数据与 Pyodide 桥接。
 
 ## 安全边界
 网页版只监听 `127.0.0.1`，不是面向公网的服务：不要把它暴露到局域网或反向代理之后。
@@ -195,25 +211,16 @@ pytest
 1. **从图片导入。** 点「从图片导入」时，会把那张图片直接发给你自己配置的
    Gemini（Google）API 去识别。API Key 只存在本机、只随该请求经
    `x-goog-api-key` 请求头发给 Google，不经过任何第三方服务器，也不会写进 URL。
-2. **AI Help（网页版）。** 在 AI Help 页提问时，你输入的问题（外加一段固定的人设
-   提示词）会经 `Authorization` 请求头**直连模型服务商的接口**，不经过任何中转服务器。
-   默认优先发往 **SiliconFlow（Qwen 免费模型）** 的 `api.siliconflow.cn`；若该平台
-   不可用，会自动回退到你或页面内置的 **GLM（智谱）** Key，直连 `open.bigmodel.cn`。
-   Key 只存在你本机浏览器的 `localStorage`。
+2. **AI Help（网页版 / 在线版）。** 在 AI Help 页提问时，你输入的问题、固定人设提示词
+   以及本页内存里保留的最近几轮对话，会从浏览器**直连模型服务商**，不经过任何中转服务器。
+   页面按顺序尝试内置线路：共享 endless → SiliconFlow（Qwen3-8B）→ GLM-4-Flash →
+   Pollinations 免 Key 兜底，哪条先成功就用哪条。你填的自己的 Key 只存本机
+   `localStorage`，只会发往匹配的那家（`sk-omlx-…` 只用于自建 `omlx` 线路）。
 
-   > **关于内置的公共 Key：** 页面预置了一个所有人共用的 SiliconFlow 免费 Key
-   > （Qwen 模型），这样你**不用注册就能直接问**；GLM 那边也留了一个公共回退 Key。
-   > 它们是「公用」的，所以有几条代价：
-   > - 额度是共享的 —— 别人用多了你可能会遇到 429，页面会提示你稍等重试或换自己的 Key；
-   > - 这些 Key 可能随时被回收，也有可能因为网站不支持（如 CORS 预检失败）而突然抱错；
-   > - 任何人都能从页面源码里拿走它们去用，所以随时可能被滥用。
-   >
-   > 对应的做法：你在「更换 Key」里填自己的免费 Key 后，
-   > **一直优先用你自己的**，公共 Key 的存在完全不影响你；公共 Key 失效时页面会
-   > 明确提示并引导你去填自己的，不会静默失败。
-   >
-   > 这些 Key 就在前端代码里（纯静态页直连模型 API，Key 必然可见）。它们只是
-   > 「省掉注册这一步」的便利，不是安全边界 —— 介意共享额度就自己填一个。
+   > **关于内置共享线路：** 页面源码里带有公共 Key，所以不注册也能直接试；但共享额度
+   > 可能被用完（429），Key 或线路也可能随时失效（如平台改 CORS 预检），而且任何人都
+   > 能从页面源码拿走。你在「更换 Key」里填自己的 Key 后优先用你的；全部线路失败时，
+   > 页面会说明最后一条原因并提示填自己的 Key。
 3. **使用人数统计（仅网页版页脚）。** 页面底部会显示一个「使用人数」总数，由一个免费的
    第三方计数器（Abacus）提供。打开网页时只发送一次匿名访问计数——不含矩阵内容、提问
    或任何个人信息，也不使用 cookie；本机已计过数的浏览器之后只读取总数，不再重复上报。
@@ -222,11 +229,15 @@ pytest
 不想联网就别点前两个按钮，其余功能依旧完全离线（页脚计数失败时只是不显示）。
 
 ## 路线图
-- [ ] 更多分解（QR / SVD）、Gram-Schmidt、最小二乘
+- [x] 更多分解（QR / SVD）、Gram-Schmidt、最小二乘
 - [x] 步骤结构化（每步带矩阵快照与当前主元，支持单步播放 / 高亮）—— 网页版已有播放器与主元高亮；桌面端的播放控件还没做
 - [x] 矩阵从图片导入（Gemini 视觉识别，桌面 + 网页）
 - [x] 每个运算都有示例 + 一键载入（桌面 + 网页）
 - [x] 算完推荐对应讲义（「想知道为什么？读这篇」）
 - [x] 记住本机进度（桌面 + 网页）
-- [ ] 算式深链进 URL（`#op=det&m=…`），一条链接 = 一道题，可直接发给别人
+- [x] 45 篇双语讲义、知识点地图、搜索高亮/片段、自测题与阅读进度
+- [x] 14 张 Desmos 交互图，含图内标签和中英双语图例
+- [x] LU 分解默认不做行变换；可自己填置换矩阵 `P` 计算 `PA = LU`
+- [x] 期末模拟小测与离线期末复习自查表
+- [x] 计算深链（`#op=…&A=…&B=…&lang=…`），每篇讲义的「试一试」与分享单题都用它
 - [ ] REF 可选"部分主元"策略，默认贴近课本演示

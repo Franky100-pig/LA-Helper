@@ -14,9 +14,11 @@ Just pick the one that fits your workflow:
 |---|---|---|
 | 🖥 **Desktop** | Everyday homework; double-click and go | Download an installer from [Releases](https://github.com/Franky100-pig/LA-Helper/releases) — no Python, no internet |
 | 🌐 **Web (local)** | You already have Python and want to tweak the code | `python web/app.py` — opens your browser |
-| ☁️ **Online preview** | Demoing on a classmate's laptop or a phone | Open <https://la-helper.app.workbuddy.host> — real Python running in the browser |
+| ☁️ **Online preview** | Demoing on a classmate's laptop or a phone | Open <https://la-helper.app.workbuddy.host/?sharecode=IHUKP7BAS4> — real Python running in the browser (keep the `?sharecode=` part) |
 
 ![The web app computing det(A) by cofactor expansion, with Show steps on so every step is listed on the right](docs/c8bd96e3a83024eb39aaea06607c4541.png)
+
+**GitHub Pages mirror** (same static Pyodide build, auto-deployed from `main`): [Calculator](https://franky100-pig.github.io/LA-Helper/) · [Study notes](https://franky100-pig.github.io/LA-Helper/notes.html) · [Self-check guide](https://franky100-pig.github.io/LA-Helper/study-guide.html) · [Mock exam](https://franky100-pig.github.io/LA-Helper/mock-exam.html) · [AI Help](https://franky100-pig.github.io/LA-Helper/ai-help.html)
 
 ## Features
 - **Interface *and* derivations in both languages** — not just the buttons: every
@@ -33,6 +35,24 @@ Just pick the one that fits your workflow:
 - **Eigenvalues / Eigenvectors & Step-by-Step Characteristic Polynomial Factoring**: Derives $A - \lambda I$, expanded $p(\lambda) = \det(A - \lambda I) = 0$, factored form, algebraic multiplicity (AM), eigenspace equation solving, and geometric multiplicity (GM) basis vectors
 - **Matrix Diagonalization $A = P D P^{-1}$**: Automated diagonalizability testing ($\sum GM = n$ vs $AM$), modal matrix $P$ and diagonal matrix $D$ construction, $P^{-1}$ verification, and detailed defect explanation when non-diagonalizable
 - **Linear Transformation $T(x) = A x$**: Row-by-row dot-product breakdown of each output component, with a companion note on the standard matrix, kernel and image
+- **45 bilingual study notes** (`notes.html`, web / hosted): arranged by teaching order
+  (Day 1–4 → orthogonality & decompositions → enrichment → review). Each article has
+  intuition, worked examples and trap lists; many include two self-test questions, a
+  one-click "Try it" deep link back to the calculator and a practice-set link.
+  Full-text search (titles, topics, body) highlights matches and shows the body
+  snippet around a hit; reading progress marks an article read when you scroll to the end.
+- **14 interactive Desmos figures**: transformation, eigen-directions, span, change of
+  basis, rotation, singular collapse, column/null spaces, similarity, characteristic
+  polynomial, matrix powers, complex eigenvalues, dot product, projection and
+  Gram-Schmidt. Every figure has in-graph labels and a bilingual colour legend; the
+  angle figures keep equal unit scales.
+- **Review aids**: an offline single-file self-check guide (`study-guide.html`, all 45
+  notes as searchable cards grouped by topic, MathJax inlined), a 15-problem final mock
+  (`mock-exam.html`, answers hidden until expanded) and companion practice sets on
+  [LA-hw](https://github.com/Franky100-pig/LA-hw).
+- **AI Help** (`ai-help.html`): linear-algebra Q&A with multiple fallback providers
+  (including a no-key fallback), multi-turn context kept in page memory, and an optional
+  `?ask=` prefill from a note. Personal keys stay in `localStorage`.
 - **Determinant, rank, and adjugate matrix** (row-reduction and cofactor expansion)
 - Every operation can toggle **"show steps"** and **decimal display**
 - **Export the steps to PDF** (web / online preview): after computing, click "Export PDF" and
@@ -196,6 +216,12 @@ python web/app.py        # opens your browser at http://127.0.0.1:8000
 No internet, no account. Optional flags: `--port 8123`, `--no-browser`, `--verbose`.
 If the port is already taken it automatically moves on to the next free one.
 
+The same bundle also serves the study pages (linked from the header menu on hosted editions):
+- `notes.html` — 45 bilingual notes, topic map, search with highlighted snippets, reading progress and 14 Desmos figures
+- `study-guide.html` — offline self-check study guide (single file, no network requests)
+- `mock-exam.html` — 15-problem final mock with expandable solutions
+- `ai-help.html` — AI Help page
+
 ## Input rules
 Cells accept **integers, decimals and fractions** (`1/3`, `-2`, `0.5`, `1e-3`).
 Anything unrecognised raises a clear error instead of being silently treated as a
@@ -209,10 +235,12 @@ hang the service, is rejected).
 la-helper/
 ├── core/          # pure algorithm layer (exact rationals, zero GUI/web deps, fully unit-tested)
 │                  #   engine.py is the single dispatch entry point; expr.py is the expression parser
-├── web/           # web edition: app.py serves + index.html / app.js
+├── web/           # web edition: app.py serves index.html/app.js plus notes.html/notes.js,
+│                  #   notes-page.js, progress.js, desmos.js, ai-help.js, study-guide.html, mock-exam.html
 ├── desktop/       # desktop edition: tkinter GUI + packaging scripts for both platforms
-├── tools/         # build_preview.py: bundles core/ into a Pyodide static preview
-└── tests/         # pytest, TDD red-green-refactor
+├── tools/         # build_preview.py (Pyodide static build), build_study_guide.py, build_mock_exam.py,
+│                  #   check_all.sh (same checks as CI) and test scripts
+└── tests/         # pytest (core + desktop) plus JS/Python guard checks
 ```
 - Algorithms and UI are decoupled: `core` only computes, `web` / `desktop` only present.
 - Values are exact fractions by default; tick "decimal display" to switch to
@@ -222,11 +250,14 @@ la-helper/
 ```bash
 pip install -r requirements-dev.txt
 pytest
+bash tools/check_all.sh --fast   # i18n keys, JS guards, notes/Desmos checks, engine smoke
 ```
+
 Coverage: each `core` module, the `core.engine` contract, `core.expr` expressions
 (including assertions that they are equivalent to the dropdown path, and rejection
 cases such as `9**9**9`), plus regression cases for input safety, singular matrices,
-symbolic matrices and large matrices.
+symbolic matrices and large matrices. JS/Python guard scripts cover i18n parity,
+notes/quiz/Desmos data, and the Pyodide bridge.
 
 ## Security boundaries
 The web edition only listens on `127.0.0.1`; it is not a service meant for the public
@@ -241,28 +272,20 @@ sends no data**.
    stored only on your machine and is sent to Google only with that request, through
    the `x-goog-api-key` header — it never passes through any third-party server and is
    never written into a URL.
-2. **AI Help (web edition).** When you ask a question on the AI Help page, the question
-   you typed (plus a fixed system prompt) is sent to the GLM (Zhipu) API you configured.
-   The GLM key lives only in your browser's `localStorage` and goes straight to
-   `open.bigmodel.cn` in an `Authorization` header — no intermediary server involved.
+2. **AI Help (web / hosted editions).** When you ask on the AI Help page, your
+   question, the fixed system prompt and the last few turns kept in page memory are
+   sent directly from your browser to the model provider. The page tries its bundled
+   routes in order — shared endless gateway → SiliconFlow (Qwen3-8B) → GLM-4-Flash →
+   Pollinations keyless fallback — until one answers. A key you enter is stored only in
+   your browser's `localStorage` and is sent only to the matching provider (a
+   self-hosted `omlx` endpoint is used only when an `sk-omlx-…` key is supplied); no
+   intermediary server is involved.
 
-   > **About the built-in shared key:** the page ships with a public GLM-4-Flash key that
-   > everyone shares, so you can **ask without signing up at all**. Because it is shared, it
-   > comes with a few trade-offs:
-   > - the quota is shared — if others use it up you may hit a 429, and the page will tell you
-   >   to retry in a few minutes or switch to your own key;
-   > - the key can stop working or be reclaimed at any time; it may also be useless if the website
-   >   does not support it suddenly;
-   > - anyone can lift it out of the page source and use it, so it may be abused.
-   >
-   > In practice: once you paste your own free key (get one at open.bigmodel.cn) under
-   > "Change key", **yours always wins** and the shared key stops mattering to you. If the
-   > shared key ever dies, the page says so plainly and walks you through adding your own
-   > rather than failing silently.
-   >
-   > That key is in the front-end source (a static page talks to GLM directly, so the key is
-   > necessarily visible). It is a convenience that saves you a signup step, not a security
-   > boundary — get your own if you'd rather not share a quota.
+   > **About the bundled shared routes:** public shared keys are in the front-end
+   > source so you can try the page without signing up. They can be rate-limited,
+   > revoked, or break when a provider changes CORS/preflight behaviour, and anyone can
+   > copy them. Entering your own key under "Change key" makes yours take priority; if
+   > every route fails, the page shows the last reason and suggests adding your own key.
 3. **Usage counter (web edition footer only).** A "people who used it" total appears at the
    bottom of the page, supplied by a free third-party counter (Abacus). Loading the page
    sends a single anonymous visit count — no matrix content, question, or personal
@@ -280,5 +303,9 @@ every other feature remains fully offline.
 - [x] A worked example per operation, loadable in one click (desktop + web)
 - [x] Related study note after every result ("Want to know why? Read this")
 - [x] Remembers your progress on this device (desktop + web)
-- [ ] Deep-link a computation into the URL (`#op=det&m=…`), so one link = one problem you can send to someone
+- [x] 45 bilingual notes with topic map, search highlighting/snippets, self-test questions and reading progress
+- [x] 14 interactive Desmos figures with in-graph labels and bilingual legends
+- [x] LU decomposition without row swaps by default; optional user-supplied permutation matrix `P` for `PA = LU`
+- [x] Final mock exam and offline study-guide self-check sheet
+- [x] Computation deep links (`#op=…&A=…&B=…&lang=…`), used by each note's "Try it" and shareable as one link
 - [ ] Optional "partial pivoting" strategy for REF, defaulting to the textbook presentation
