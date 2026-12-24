@@ -93,19 +93,17 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: ${{ matrix.artifact }}.zip
-          # 1.0.0 的发布说明先以草稿创建，等措辞核对后再改回 false 或手动发布。
-          draft: true
           generate_release_notes: true
           body: |
             ### 本次更新（v0.11.0 → v1.0.0）
 
             1.0 把这一学期的内容收了尾：讲义扩到 **45 篇**，14 张 Desmos 图补上图内标签和双语图例，计算器按教学顺序重排并补上特征多项式、Gram-Schmidt、QR 分解。
 
-            **讲义（网页版 45 篇，按 Day 1–4 顺序重排）**
+            **讲义（网页版 45 篇，大致按学习顺序排列）**
             - **新增 10 篇**：LU 分解、行列式的几何意义、Cramer 法则、Jordan 形、最小二乘用在哪（曲线拟合与傅里叶系数）、Markov 链与矩阵幂、Hill 密码、定律边界、期末复习自查、期末模拟小测
             - **基础概念讲透**：vector space 补全 10 条公理逐条说明——每条「保证什么、失效时什么样」，附检验顺序和正反例；新增《定律边界》整理 24 条容易记错的“伪定律”，每条都给具体反例
             - **搜索升级**：标题、标签、摘要和正文里的命中词都会高亮；正文命中时直接显示上下文片段
-            - **课程收束**：讲义、知识点地图、学习路径统一为 Day 1–4 顺序，修复手机端横向溢出，并补了打印 / A4 样式
+            - **课程收束**：讲义、知识点地图、学习路径统一按大致的学习顺序排列，修复手机端横向溢出，并补了打印 / A4 样式
 
             **Desmos 交互图（14 张）**
             - 每张都加了**双语色条图例**（切换语言同步）和**图内标签**，不用再靠颜色猜哪个是哪个
@@ -131,4 +129,42 @@ jobs:
             https://la-helper.app.workbuddy.host/?sharecode=IHUKP7BAS4
 
             GitHub Pages 镜像：
+            https://franky100-pig.github.io/LA-Helper/
+
+            ---
+
+            ### Release notes (English)
+
+            v1.0.0 wraps up this semester's material: the notes now total **45 articles**, all 14 Desmos figures have in-graph labels and bilingual legends, and the calculator is reordered to follow the learning sequence with characteristic polynomial, Gram-Schmidt and QR added.
+
+            **Notes (45 bilingual articles, roughly in learning order)**
+            - **10 new articles**: LU decomposition, the geometric meaning of the determinant, Cramer's rule, Jordan form, least squares in practice (curve fitting and Fourier coefficients), Markov chains and matrix powers, the Hill cipher, law boundaries, a final-review self-check, and a final mock quiz
+            - **Core concepts explained properly**: the vector-space article now walks through all 10 axioms one by one — what each one guarantees and what breaks when it fails — with a check order and counterexamples; the new "Law boundaries" article lists 24 commonly misremembered "laws" that are actually false, each with a concrete counterexample
+            - **Search upgrades**: matches in titles, tags, summaries and body text are highlighted; body matches show the surrounding snippet
+            - **Course wrap-up**: notes, topic map and learning path now follow roughly the same learning order; fixed horizontal overflow on phones and added print / A4 styles
+
+            **Desmos figures (14)**
+            - Every figure now has a **bilingual colour legend** (switches with the language) and **in-graph labels**, so you no longer have to guess which object is which from colour alone
+            - Redrew the column-space / null-space figure; fixed the span figure that described the [0,1]-coefficient parallelogram as "all linear combinations"; adjusted default matrices and viewports so labels are not clipped
+
+            **Calculator (web + desktop)**
+            - **Three new operations**: characteristic polynomial p(λ)=det(A−λI), Gram-Schmidt orthogonalization, and QR decomposition
+            - **Reordered** operations and quick actions to match the course sequence; the default is now "solve augmented system Ax=b"
+            - **LU decomposition does no row swaps by default** (`A = LU`, `P = I`); tick "Use a permutation matrix P for row swaps" and enter your own P as the right operand for `PA = LU`. An invalid P reports "wrong matrix type", and a zero pivot gets a clear message as well
+
+            **Review and offline material**
+            - New single-file offline **final self-check guide** (`study-guide.html`: all 45 articles as searchable cards grouped by topic, formulas inlined) and a **15-problem final mock** (`mock-exam.html`, answers collapsed)
+            - The cryptography and Markov-chain project examples (PDFs) are included on the site
+
+            ### Download
+
+            | Your system | Download | Notes |
+            |---|---|---|
+            | macOS (Apple silicon / M series) | `LA-Helper-macOS-arm64.zip` | Unzip and open `LA Helper.app`. The app is not signed; on first launch use **right-click → Open**, or allow it under System Settings → Privacy & Security |
+            | Windows 10 / 11 (64-bit) | `LA-Helper-Windows-x64.zip` | Unzip and run `LA Helper.exe`. If SmartScreen appears, choose **More info → Run anyway** |
+
+            Prefer not to install? Try the online edition (keep the share code):
+            https://la-helper.app.workbuddy.host/?sharecode=IHUKP7BAS4
+
+            GitHub Pages mirror:
             https://franky100-pig.github.io/LA-Helper/
