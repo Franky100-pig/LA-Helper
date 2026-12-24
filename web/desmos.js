@@ -99,6 +99,34 @@
     host.appendChild(btn);
   }
 
+  // 图例：颜色条 + 一句话，紧贴在图形下方、正文说明上方，先告诉读者「什么颜色是什么」。
+  function addLegend(host, def) {
+    var lg = def && def.legend;
+    if (!lg) return;
+    var lang = (window.LA_I18N && window.LA_I18N.get) ? window.LA_I18N.get() : "zh";
+    var items = lg[lang] || lg.zh;
+    if (!items || !items.length) return;
+    var fig = host.parentNode;
+    if (!fig) return;
+    var box = document.createElement("div");
+    box.className = "desmos-legend";
+    items.forEach(function (it) {
+      var item = document.createElement("span");
+      item.className = "desmos-legend-item";
+      var sw = document.createElement("i");
+      sw.className = "desmos-legend-swatch";
+      var color = it[0], text = it[1], dashed = it[2];
+      if (dashed) sw.style.borderTop = "3px dashed " + color;
+      else sw.style.background = color;
+      item.appendChild(sw);
+      item.appendChild(document.createTextNode(text));
+      box.appendChild(item);
+    });
+    var cap = fig.querySelector ? fig.querySelector("figcaption") : null;
+    if (cap && cap.parentNode === fig) fig.insertBefore(box, cap);
+    else fig.appendChild(box);
+  }
+
   function mount(host) {
     var idx = parseInt(host.getAttribute("data-desmos-idx"), 10);
     var list = window.LA_NOTES && window.LA_NOTES._desmos;
@@ -130,6 +158,7 @@
       applyViewport(calc, def, host);
       host._desmosCalc = calc;
       addReset(host, calc, def);
+      addLegend(host, def);
     }).catch(function (err) {
       host.classList.add("desmos-missing");
       var msg = (err && err.message === "no-key")

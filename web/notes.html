@@ -288,7 +288,12 @@
   .desmos-host.desmos-empty, .desmos-host.desmos-missing { display: flex;
     align-items: center; justify-content: center; text-align: center; padding: 22px;
     color: var(--muted); font-size: 13px; }
-  .desmos-fig figcaption { padding: 10px 14px; font-size: 13px; color: var(--muted);
+  .desmos-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 8px 14px 2px;
+    font-size: 12px; color: var(--text); line-height: 1.55; border-top: 1px solid var(--border); }
+  .desmos-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .desmos-legend-swatch { display: inline-block; width: 20px; height: 4px; border-radius: 2px;
+    flex: 0 0 20px; }
+  .desmos-fig figcaption { padding: 8px 14px 10px; font-size: 13px; color: var(--muted);
     border-top: 1px solid var(--border); line-height: 1.6; }
   @media (max-width: 600px) { .desmos-host { height: 320px; } }
 

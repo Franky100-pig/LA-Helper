@@ -226,7 +226,26 @@ if (typeof SPLIT === "function") {
 }
 
 // ---------------------------------------------------------------------------
-console.log("\n[9] Desmos 角度图用等比例单位");
+console.log("\n[9] Desmos 图自解释性：双语图例 + 图内标签");
+const desmosFigs = [];
+for (const a of zh) for (const b of a.blocks || []) {
+  if (b && b.desmos) desmosFigs.push({ id: a.id, fig: b.desmos });
+}
+check(desmosFigs.length === 14, `14 张 Desmos 图（实际 ${desmosFigs.length}）`);
+const noLegend = desmosFigs.filter(({ fig }) =>
+  !fig.legend || !Array.isArray(fig.legend.zh) || !Array.isArray(fig.legend.en) ||
+  !fig.legend.zh.length || fig.legend.zh.length !== fig.legend.en.length);
+check(noLegend.length === 0, noLegend.length
+  ? `缺双语图例：${noLegend.map((x) => x.id).join(", ")}`
+  : "每张图都有中英图例且条数一致");
+const noLabel = desmosFigs.filter(({ fig }) =>
+  !(fig.expressions || []).some((e) => e.label && e.showLabel));
+check(noLabel.length === 0, noLabel.length
+  ? `缺图内标签：${noLabel.map((x) => x.id).join(", ")}`
+  : "每张图至少有一个图内标签（线段/曲线/点旁直接标名）");
+
+// ---------------------------------------------------------------------------
+console.log("\n[10] Desmos 角度图用等比例单位");
 // blocksHtml 每次会重建 _desmos 注册表，所以这里只渲染含目标图的那一篇。
 const cbArticle = zh.find((n) => n.id === "change-basis");
 check(!!cbArticle, "找到 change-basis 讲义");
