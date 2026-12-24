@@ -175,6 +175,23 @@ if (typeof S === "function") {
   check(S("EIGEN", "en").length === S("eigen", "en").length, "查询大小写不敏感");
   // 每条结果都带可跳转的 id / 展示字段
   check(S("矩阵", "zh").every((h) => h.id && h.title && h.tag), "结果带 id/title/tag");
+  // 定律边界篇：每一条「✗ 不成立」都必须带反例，不能只写一句“不成立”
+  for (const lang of ["zh", "en"]) {
+    const a = NOTES[lang].find((n) => n.id === "law-boundaries");
+    check(!!a, `${lang} 找到 law-boundaries 讲义`);
+    if (!a) continue;
+    const lines = [];
+    for (const b of a.blocks) {
+      if (typeof b === "string") lines.push(b);
+      else if (b.ul) lines.push(...b.ul);
+      else if (b.tip) lines.push(b.tip);
+    }
+    const falseLines = lines.filter((t) => t.includes("✗"));
+    const need = lang === "zh" ? "反例" : "Counterexample";
+    const missing = falseLines.filter((t) => !t.includes(need));
+    check(falseLines.length >= 15 && missing.length === 0,
+      `${lang} 的 ${falseLines.length} 条「✗ 不成立」都有具体反例`);
+  }
   // 正文命中片段：长文章里直接显示命中上下文，不只显示 lead
   const bodyHit = S("前代", "zh");
   check(bodyHit.some((h) => h.id === "lu" && h.snippet && h.snippet.indexOf("前代") >= 0),
